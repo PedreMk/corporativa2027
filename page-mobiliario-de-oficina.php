@@ -17,9 +17,9 @@ get_header();
         
         <!-- Breadcrumb -->
         <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-6">
-          <a href="index.html" class="hover:text-primary transition-colors">Inicio</a>
+          <a href="<?php echo esc_url(home_url('/')); ?>" class="hover:text-primary transition-colors">Inicio</a>
           <span class="text-slate-300">/</span>
-          <a href="index.html#divisiones" class="hover:text-primary transition-colors">Divisiones</a>
+          <a href="<?php echo esc_url(home_url('/#divisiones')); ?>" class="hover:text-primary transition-colors">Divisiones</a>
           <span class="text-slate-300">/</span>
           <span class="text-primary font-bold">Mobiliario de Oficina &amp; Mesas de Trabajo</span>
         </nav>
@@ -476,7 +476,7 @@ get_header();
                 <div class="pt-2">
                   <label class="flex items-start gap-2 cursor-pointer text-xs text-slate-600">
                     <input type="checkbox" required class="mt-0.5 rounded border-slate-300 text-primary focus:ring-primary"/>
-                    <span>Acepto la <a href="politica-privacidad.html" target="_blank" class="text-primary underline">política de privacidad</a> para la gestión de este presupuesto.</span>
+                    <span>Acepto la <a href="<?php echo esc_url(home_url('/politica-privacidad/')); ?>" target="_blank" class="text-primary underline">política de privacidad</a> para la gestión de este presupuesto.</span>
                   </label>
                 </div>
 
