@@ -1,11 +1,11 @@
 <?php
 /**
- * Hero Template - Demo 4: Impresión Gestionada & Coste por Copia (MPS)
+ * Hero Template - Demo 4: Impresión Gestionada & Servicios Gestionados de Impresión
  * Tema: Pedregosa Corporativa 3.0
  */
 if (!defined('ABSPATH')) exit;
 ?>
-<section class="relative w-full pt-12 pb-16 bg-white border-b border-slate-border overflow-hidden">
+<section class="relative w-full pt-6 pb-8 md:pt-12 md:pb-16 bg-white border-b border-slate-border overflow-hidden">
   <div class="max-w-[1440px] mx-auto px-4 md:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       
@@ -13,13 +13,13 @@ if (!defined('ABSPATH')) exit;
       <div class="lg:col-span-7 flex flex-col items-start gap-5">
         <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-50 border border-slate-border text-xs font-bold text-slate-700 shadow-xs">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span class="text-emerald-700 font-extrabold uppercase tracking-wide">Pago por Copia &bull; Flotas Managed</span>
+          <span class="text-emerald-700 font-extrabold uppercase tracking-wide">Pago por Uso &bull; Equipos Gestionados</span>
           <span class="text-slate-300">|</span>
-          <span class="text-slate-500">Auditoría y Ahorro Corporativo</span>
+          <span class="text-slate-500">Auditoría y Ahorro para Empresas</span>
         </div>
 
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-on-surface tracking-tight leading-tight">
-          Flotas de Impresión <span class="text-primary">HP Managed</span> y Coste por Copia
+          Equipos de Impresión y <span class="text-primary">Servicios Gestionados de Impresión</span>
         </h1>
 
         <p class="text-base text-slate-600 leading-relaxed max-w-2xl">
@@ -52,7 +52,7 @@ if (!defined('ABSPATH')) exit;
           <div class="absolute bottom-5 left-5 right-5 bg-inverse-surface/90 backdrop-blur-md p-4 rounded-xl border border-white/10 text-white">
             <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-0.5">Soporte y Monitorización Automática</div>
             <div class="text-sm font-bold">Distribuidor Oficial Especialista HP / Brother / Epson</div>
-            <div class="text-xs text-white/70 mt-1">Servicio técnico oficial directo y reposición de consumibles</div>
+            <div class="text-xs text-white/70 mt-1">Garantía oficial de fabricante y reposición automática de consumibles</div>
           </div>
         </div>
       </div>

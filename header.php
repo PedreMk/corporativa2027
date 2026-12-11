@@ -73,9 +73,7 @@ if (!defined('ABSPATH')) exit;
     "priceRange": "€€",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Polígono Store, Calle Gramil nº 8",
       "addressLocality": "Sevilla",
-      "postalCode": "41008",
       "addressRegion": "Andalucía",
       "addressCountry": "ES"
     },
@@ -102,10 +100,15 @@ if (!defined('ABSPATH')) exit;
     <div class="max-w-[1440px] mx-auto px-4 md:px-8 py-2 flex flex-wrap items-center justify-between gap-3">
       
       <!-- Teléfono y Sede -->
-      <div class="flex items-center gap-4 text-xs font-medium">
-        <a class="flex items-center gap-1.5 text-white hover:text-primary-container font-bold transition-colors" href="<?php echo pedregosa_phone_link(); ?>">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium">
+        <a class="whitespace-nowrap flex items-center gap-1.5 text-white hover:text-primary-container font-bold transition-colors" href="<?php echo pedregosa_phone_link(); ?>">
           <span class="material-symbols-outlined text-primary-container text-sm">call</span>
           <span><?php echo pedregosa_phone(); ?></span>
+        </a>
+        <span class="text-white/30">/</span>
+        <a class="whitespace-nowrap flex items-center gap-1.5 text-white hover:text-primary-container font-bold transition-colors" href="<?php echo pedregosa_mobile_link(); ?>">
+          <span class="material-symbols-outlined text-emerald-400 text-sm">smartphone</span>
+          <span><?php echo pedregosa_mobile(); ?></span>
         </a>
         <span class="hidden sm:inline text-white/30">&bull;</span>
         <span class="hidden sm:flex items-center gap-1.5 text-white/80">
@@ -119,16 +122,17 @@ if (!defined('ABSPATH')) exit;
         </span>
       </div>
 
-      <!-- Enlace directo a Tienda PrestaShop & Acceso B2B -->
-      <div class="flex items-center gap-3">
-        <a class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold tracking-wide transition-colors" href="<?php echo pedregosa_shop_url(); ?>" target="_blank">
+      <!-- Enlaces directos a las dos Tiendas Online -->
+      <div class="flex items-center gap-2.5">
+        <a class="whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold tracking-wide transition-colors" href="https://tienda.pedregosa.es/" target="_blank" rel="noopener noreferrer">
           <span class="material-symbols-outlined text-[13px] text-sky-300">shopping_cart</span>
-          <span>Tienda Online Informática B2B</span>
+          <span>Tienda Informática</span>
           <span class="material-symbols-outlined text-[11px]">arrow_forward</span>
         </a>
-        <a class="hidden md:inline-flex items-center gap-1 text-white/70 hover:text-white text-[11px] font-medium transition-colors" href="<?php echo pedregosa_shop_url(); ?>login" target="_blank">
-          <span class="material-symbols-outlined text-[13px]">person</span>
-          <span>Acceso Clientes / DIR3</span>
+        <a class="whitespace-nowrap hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold tracking-wide transition-colors" href="https://oficina.pedregosa.es/" target="_blank" rel="noopener noreferrer">
+          <span class="material-symbols-outlined text-[13px] text-amber-300">inventory_2</span>
+          <span>Tienda Material de Oficina</span>
+          <span class="material-symbols-outlined text-[11px]">arrow_forward</span>
         </a>
       </div>
 
@@ -142,15 +146,11 @@ if (!defined('ABSPATH')) exit;
     <div class="max-w-[1440px] mx-auto px-4 md:px-8 h-20 flex items-center justify-between gap-6">
       
       <!-- Logotipo Oficial Pedregosa -->
-      <a class="flex items-center gap-3 py-1 group" href="<?php echo esc_url(home_url('/')); ?>">
-        <img class="h-10 w-auto object-contain transition-transform group-hover:scale-102" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcEnboILhk3Zf9NN_H5a0mL0u_lLrAANPEMxZTdJawbR6tAK20qM_41PaWvzqGTRcbkb_sZqD5Vw7X_6f9aeZdtpc06dN4bfHgkIFLaOkhPqurncWfwMKqEe2RoCQYXfah4Pv35FBbxXUp31wzBZzK4vbztrwUh9PjZ-bLi4UwDTLL2-MA63XMfVp4JHjY3adtA4ERNlHfxpB7E450wQ88c5NiaB5s4BCdRryWqfdIMk-WIAODdtK9sA" alt="Pedregosa S.L. - Suministro Integral B2B desde 1987"/>
-        <div class="hidden xl:flex flex-col border-l border-slate-200 pl-3">
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-primary">Suministro Integral B2B</span>
-          <span class="text-[10px] text-slate-500 font-medium">Soluciones para Empresas &bull; Desde 1987</span>
-        </div>
+      <a class="flex items-center py-1 shrink-0 group" href="<?php echo esc_url(home_url('/')); ?>">
+        <img class="h-11 sm:h-12 w-auto object-contain transition-transform group-hover:scale-102" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcEnboILhk3Zf9NN_H5a0mL0u_lLrAANPEMxZTdJawbR6tAK20qM_41PaWvzqGTRcbkb_sZqD5Vw7X_6f9aeZdtpc06dN4bfHgkIFLaOkhPqurncWfwMKqEe2RoCQYXfah4Pv35FBbxXUp31wzBZzK4vbztrwUh9PjZ-bLi4UwDTLL2-MA63XMfVp4JHjY3adtA4ERNlHfxpB7E450wQ88c5NiaB5s4BCdRryWqfdIMk-WIAODdtK9sA" alt="Pedregosa S.L. desde 1987"/>
       </a>
 
-      <!-- Menú de Navegación Principal (Orden Oficial Unificado: Inicio, Quiénes Somos, Servicios, Productos, Licitaciones B2G, Ventajas B2B) -->
+      <!-- Menú de Navegación Principal (Orden Oficial Unificado: Inicio, Quiénes Somos, Servicios, Productos, Licitaciones Administración, Ventajas Empresas) -->
       <nav class="hidden lg:flex items-center gap-1 font-semibold text-sm text-on-surface">
         <a class="px-3.5 py-2 rounded-lg hover:text-primary transition-colors font-bold <?php echo is_front_page() ? 'text-primary' : ''; ?>" href="<?php echo esc_url(home_url('/')); ?>">
           Inicio
@@ -170,7 +170,7 @@ if (!defined('ABSPATH')) exit;
           <div class="absolute top-full left-0 w-[560px] bg-white rounded-xl border border-slate-border shadow-xl p-2.5 grid grid-cols-2 gap-1 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50">
             <a class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-slate-50 text-xs font-bold text-slate-800 hover:text-primary transition-colors" href="<?php echo esc_url(home_url('/coste-por-copia/')); ?>">
               <span class="w-8 h-8 rounded-lg bg-red-50 text-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">print</span></span>
-              <div><span>Coste por Copia (MPS)</span><span class="block text-[10px] text-slate-400 font-normal">Ahorro hasta 30% y calculadora</span></div>
+              <div><span>Servicios Gestionados de Impresión</span><span class="block text-[10px] text-slate-400 font-normal">Ahorro hasta 30% y calculadora</span></div>
             </a>
             <a class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-slate-50 text-xs font-bold text-slate-800 hover:text-primary transition-colors" href="<?php echo esc_url(home_url('/informatica/')); ?>">
               <span class="w-8 h-8 rounded-lg bg-sky-50 text-sky-700 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">laptop_mac</span></span>
@@ -190,7 +190,7 @@ if (!defined('ABSPATH')) exit;
             </a>
             <a class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-slate-50 text-xs font-bold text-slate-800 hover:text-primary transition-colors" href="<?php echo esc_url(home_url('/artes-graficas-y-regalos/')); ?>">
               <span class="w-8 h-8 rounded-lg bg-rose-50 text-rose-700 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">card_giftcard</span></span>
-              <div><span>Artes Gráficas y Regalo Corporativo</span><span class="block text-[10px] text-slate-400 font-normal">Imprenta y merchandising B2B</span></div>
+              <div><span>Artes Gráficas y Regalo Corporativo</span><span class="block text-[10px] text-slate-400 font-normal">Imprenta y merchandising para Empresas</span></div>
             </a>
           </div>
         </div>
@@ -205,7 +205,7 @@ if (!defined('ABSPATH')) exit;
           <div class="absolute top-full left-0 w-80 bg-white rounded-xl border border-slate-border shadow-xl p-2 opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-200 z-50">
             <a class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-slate-50 text-xs font-bold text-slate-800 hover:text-primary transition-colors" href="<?php echo esc_url(pedregosa_shop_url()); ?>" target="_blank" rel="noopener">
               <span class="w-8 h-8 rounded-lg bg-sky-50 text-sky-700 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">devices</span></span>
-              <div><span>Tienda Informática &amp; Hardware IT</span><span class="block text-[10px] text-slate-400 font-normal">Portátiles, PCs, servidores y periféricos</span></div>
+              <div><span>Tienda Informática &amp; Hardware IT</span><span class="block text-[10px] text-slate-400 font-normal">Portátiles, PCs, monitores y periféricos</span></div>
             </a>
             <a class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-slate-50 text-xs font-bold text-slate-800 hover:text-primary transition-colors" href="https://oficina.pedregosa.es" target="_blank" rel="noopener">
               <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[18px]">inventory_2</span></span>
@@ -219,17 +219,21 @@ if (!defined('ABSPATH')) exit;
         </div>
 
         <a class="px-3.5 py-2 rounded-lg hover:text-primary transition-colors <?php echo is_page('acuerdos-licitaciones') ? 'text-primary font-bold' : ''; ?>" href="<?php echo esc_url(home_url('/acuerdos-licitaciones/')); ?>">
-          Licitaciones B2G
+          Licitaciones Administración
         </a>
 
         <a class="px-3.5 py-2 rounded-lg hover:text-primary transition-colors <?php echo is_page('ventajas-b2b') ? 'text-primary font-bold' : 'text-slate-600'; ?>" href="<?php echo esc_url(home_url('/ventajas-b2b/')); ?>">
-          Ventajas B2B
+          Ventajas Empresas
+        </a>
+
+        <a class="px-3.5 py-2 rounded-lg hover:text-primary transition-colors <?php echo is_page('contacto') ? 'text-primary font-bold' : 'text-slate-600'; ?>" href="<?php echo esc_url(home_url('/contacto/')); ?>">
+          Contacto
         </a>
       </nav>
 
       <!-- Botón CTA Presupuesto -->
       <div class="flex items-center gap-3">
-        <a class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white font-bold text-sm shadow-md hover:bg-primary-container transition-all" href="<?php echo esc_url(home_url('/#contacto')); ?>">
+        <a class="hidden sm:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white font-bold text-sm shadow-md hover:bg-primary-container transition-all" href="<?php echo esc_url(home_url('/contacto/')); ?>">
           <span class="material-symbols-outlined text-[18px]">send</span>
           <span>Solicitar Presupuesto</span>
         </a>

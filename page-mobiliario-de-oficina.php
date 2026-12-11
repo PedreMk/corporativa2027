@@ -30,34 +30,41 @@ get_header();
           <div class="lg:col-span-7 space-y-6">
             <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 text-xs font-bold uppercase tracking-widest text-emerald-800 shadow-xs">
               <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-              <span>Distribuidor Oficial Emobok &bull; Proyectos Contract en Andalucía</span>
+              <span>Distribuidor Oficial Emobok &bull; Diseño y proyecto a medida</span>
             </div>
 
+            <?php
+            $mob_id = get_the_ID();
+            $mob_val = function($k, $d) use ($mob_id) {
+                $v = $mob_id ? get_post_meta($mob_id, $k, true) : '';
+                return ($v !== '') ? $v : $d;
+            };
+            ?>
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-[1.14]">
-              Mesas de trabajo, mobiliario operativo y <span class="text-primary-container">espacios de dirección</span>.
+              <?php echo esc_html($mob_val('_ped_mob_title', 'Mesas de trabajo, mobiliario operativo y espacios de dirección.')); ?>
             </h1>
 
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              Diseñamos, suministramos y montamos entornos laborales que potencian el bienestar, la productividad y la salud postural. Mesas operativas modulares, sistemas regulables en altura <em>sit-stand</em>, electrificación oculta y sillería ergonómica certificada.
+              <?php echo esc_html($mob_val('_ped_mob_subtitle', 'Suministramos muebles para oficinas, salas de reuniones y espacios multiusos que potencian la comodidad y productividad. Mesas operativas, despachos de dirección, sillería ergonómica y montaje propio según zona.')); ?>
             </p>
 
             <!-- Badges de Solvencia -->
             <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-bold text-slate-700">
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-xs">
                 <span class="material-symbols-outlined text-emerald-600 text-[17px]">architecture</span>
-                <span>Planos 2D &amp; 3D Sin Coste</span>
+                <span>Diseño y proyecto a medida</span>
               </span>
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-xs">
                 <span class="material-symbols-outlined text-emerald-600 text-[17px]">handyman</span>
-                <span>Montaje Propio Homologado</span>
+                <span>Montaje propio según zona</span>
               </span>
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-xs">
-                <span class="material-symbols-outlined text-emerald-600 text-[17px]">electric_bolt</span>
-                <span>Mesas Regulables Sit-Stand</span>
+                <span class="material-symbols-outlined text-emerald-600 text-[17px]">meeting_room</span>
+                <span>Oficinas, Reuniones y Multiusos</span>
               </span>
               <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-xs">
                 <span class="material-symbols-outlined text-emerald-600 text-[17px]">verified</span>
-                <span>Fabricación Nacional (Écija)</span>
+                <span>Fabricación Nacional</span>
               </span>
             </div>
 
@@ -65,32 +72,27 @@ get_header();
             <div class="flex flex-wrap items-center gap-4 pt-2">
               <a href="#solicitud-proyecto" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded bg-primary-container hover:bg-crimson-deep text-white font-bold text-sm shadow-sm hover:shadow transition-all">
                 <span class="material-symbols-outlined text-[19px]">assignment</span>
-                <span>Solicitar Proyecto &amp; Medición Gratuita</span>
+                <span>Solicitar Presupuesto de Mobiliario</span>
               </a>
               <a href="https://pedregosa.es/wp-content/uploads/2026/CATALOGOS/EMOBOK_MAGAZINE_2026.pdf" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm transition-all">
                 <span class="material-symbols-outlined text-[19px]">picture_as_pdf</span>
                 <span>Descargar Catálogo Emobok PDF</span>
               </a>
             </div>
-
-            <div class="flex items-center gap-2 pt-1 text-xs text-slate-500">
-              <span class="material-symbols-outlined text-emerald-600 text-[17px]">verified_user</span>
-              <span>Garantía de 5 años directa de fabricante &bull; Asesor técnico de interiorismo en Sevilla</span>
-            </div>
           </div>
 
           <!-- Columna Imagen Hero -->
           <div class="lg:col-span-5">
             <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-2xl bg-slate-900 aspect-[4/3] group">
-              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80" alt="Espacio de trabajo contemporáneo con mesas operativas Emobok"/>
+              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="<?php echo esc_url(home_url('/wp-content/uploads/2022/06/mobiliario-1.jpg')); ?>" alt="Muebles para oficinas y salas de reuniones Emobok"/>
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none"></div>
               <div class="absolute bottom-4 left-4 right-4 bg-slate-900/90 backdrop-blur-md p-4 rounded-xl border border-white/15 text-white">
                 <div class="text-[11px] font-bold text-emerald-400 uppercase tracking-wider mb-1 flex items-center gap-1.5">
                   <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                   <span>COLECCIÓN EMOBOK MAGAZINE 2026</span>
                 </div>
-                <div class="text-sm font-bold text-white">Sistemas Modulares y Despachos Ejecutivos</div>
-                <div class="text-xs text-slate-300 mt-1">Estructura metálica electrificable, canalización oculta y divisorias acústicas</div>
+                <div class="text-sm font-bold text-white">Muebles para oficinas, salas de reuniones y multiusos</div>
+                <div class="text-xs text-slate-300 mt-1">Suministro directo de fabricante con montaje propio según zona</div>
               </div>
             </div>
           </div>
@@ -107,12 +109,13 @@ get_header();
         <div class="flex items-center justify-between gap-4 overflow-x-auto no-scrollbar py-1">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap hidden sm:inline">Filtrar Colecciones:</span>
           <div class="flex items-center gap-2 overflow-x-auto no-scrollbar text-xs font-semibold">
-            <button type="button" onclick="filterFurniture('all')" class="filter-btn active px-3.5 py-1.5 rounded-lg border border-slate-700 hover:border-slate-500 transition whitespace-nowrap cursor-pointer">Todas las Series</button>
-            <button type="button" onclick="filterFurniture('operativas')" class="filter-btn px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-500 hover:text-white transition whitespace-nowrap cursor-pointer">Mesas Operativas Bench</button>
-            <button type="button" onclick="filterFurniture('regulables')" class="filter-btn px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-500 hover:text-white transition whitespace-nowrap cursor-pointer">Regulables Sit-Stand</button>
-            <button type="button" onclick="filterFurniture('direccion')" class="filter-btn px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-500 hover:text-white transition whitespace-nowrap cursor-pointer">Dirección &amp; Ejecutivas</button>
-            <button type="button" onclick="filterFurniture('reunion')" class="filter-btn px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-500 hover:text-white transition whitespace-nowrap cursor-pointer">Salas de Juntas</button>
-            <button type="button" onclick="filterFurniture('silleria')" class="filter-btn px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-500 hover:text-white transition whitespace-nowrap cursor-pointer">Sillería Ergonómica</button>
+            <button type="button" onclick="filterFurniture('all')" class="filter-btn active px-3.5 py-1.5 rounded-lg border border-slate-700 hover:border-slate-500 transition whitespace-nowrap cursor-pointer">Todas las Categorías</button>
+            <button type="button" onclick="filterFurniture('operativas')" class="filter-btn px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-500 hover:text-white transition whitespace-nowrap cursor-pointer">Mesas Operativas</button>
+            <button type="button" onclick="filterFurniture('direccion')" class="filter-btn px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-500 hover:text-white transition whitespace-nowrap cursor-pointer">Dirección</button>
+            <button type="button" onclick="filterFurniture('reunion')" class="filter-btn px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-500 hover:text-white transition whitespace-nowrap cursor-pointer">Salas de Reuniones</button>
+            <button type="button" onclick="filterFurniture('recepcion')" class="filter-btn px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-500 hover:text-white transition whitespace-nowrap cursor-pointer">Recepción y Multiusos</button>
+            <button type="button" onclick="filterFurniture('silleria')" class="filter-btn px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-500 hover:text-white transition whitespace-nowrap cursor-pointer">Sillería</button>
+            <button type="button" onclick="filterFurniture('almacenaje')" class="filter-btn px-3.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700 hover:border-slate-500 hover:text-white transition whitespace-nowrap cursor-pointer">Almacenaje</button>
           </div>
           <a href="#solicitud-proyecto" class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary text-white text-xs font-bold whitespace-nowrap hover:bg-crimson-bright transition">
             <span class="material-symbols-outlined text-[15px]">call</span>
@@ -127,286 +130,107 @@ get_header();
          ========================================================================= -->
     <section class="py-16 sm:py-20 bg-white border-b border-slate-200" id="catalogo-mobiliario">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         <div class="max-w-3xl mb-12">
           <span class="text-xs font-extrabold uppercase tracking-widest text-primary">Colecciones Oficiales Emobok</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950 mt-1 tracking-tight">
-            Sistemas de mobiliario diseñados para la productividad y el confort
+            Muebles para oficinas, salas de reuniones y espacios multiusos
           </h2>
           <p class="text-slate-600 mt-2 text-sm leading-relaxed">
-            Cada serie responde a una necesidad funcional específica: desde grandes áreas operativas multipuesto hasta despachos ejecutivos con gestión integral de cableado y electrificación oculta.
+            Suministro de mobiliario profesional adaptado a cada entorno de trabajo, con planos orientativos y montaje propio según zona.
           </p>
         </div>
 
-        <!-- Grid de Tarjetas de Series de Mobiliario -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="furniture-grid">
-
-          <!-- SERIE 1: ORGANOVA (Operativa / Bench) -->
           <article class="furniture-card bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-category="operativas">
             <div>
-              <div class="relative h-64 overflow-hidden bg-slate-100">
-                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80" alt="Serie Organova Emobok mesas operativas"/>
-                <div class="absolute top-3 left-3 bg-slate-900/90 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md backdrop-blur-md">
-                  Mesas Operativas &amp; Bench
-                </div>
-                <div class="absolute top-3 right-3 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">
-                  Electrificable
-                </div>
+              <div class="relative h-60 overflow-hidden bg-slate-100">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="<?php echo esc_url(home_url('/wp-content/uploads/2022/06/cabecera-mesas-oficina.jpg')); ?>" alt="Mesas operativas de oficina"/>
               </div>
               <div class="p-6">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-primary">Serie Insignia</div>
-                <h3 class="text-xl font-extrabold text-slate-900 mt-0.5 group-hover:text-primary transition-colors">
-                  ORGANOVA &bull; Puestos Bench &amp; Flex
-                </h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed font-normal">
-                  Superficies diáfanas de líneas puras con estructura pórtico de alta resistencia. Canalización central para paso de cableado, pasacables de diseño y paneles acústicos fonoabsorbentes tapizados.
-                </p>
-                <div class="mt-4 pt-4 border-t border-slate-100 space-y-1.5 text-xs text-slate-700">
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-emerald-600 text-[16px]">check</span>
-                    <span>Puestos individuales o bench de 2, 4, 6 y 8 puestos</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-emerald-600 text-[16px]">check</span>
-                    <span>Tableros en melamina antibacteriana de 25mm</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-emerald-600 text-[16px]">check</span>
-                    <span>Canal de electrificación y pasacables abatible</span>
-                  </div>
-                </div>
+                <h3 class="text-xl font-black text-slate-950">Mesas Operativas</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Puestos individuales, configuraciones dobles y soluciones modulares para zonas de trabajo diario en oficinas y administraciones.</p>
               </div>
             </div>
-            <div class="p-6 pt-0">
-              <a href="#solicitud-proyecto" onclick="selectSeries('Organova')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-primary text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-xs">
-                <span>Solicitar Proyecto con Organova</span>
-                <span class="material-symbols-outlined text-xs">arrow_forward</span>
-              </a>
+            <div class="px-6 pb-6 pt-3 border-t border-slate-100">
+              <a href="#solicitud-proyecto" onclick="selectSeries('Mesas Operativas')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-primary text-white font-bold text-xs flex items-center justify-center gap-2 transition"><span>Solicitar Presupuesto</span></a>
             </div>
           </article>
 
-          <!-- SERIE 2: EMO-VITY (Regulable Sit-Stand) -->
-          <article class="furniture-card bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-category="regulables">
-            <div>
-              <div class="relative h-64 overflow-hidden bg-slate-100">
-                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&w=800&q=80" alt="Serie Emo-Vity Emobok mesas regulables sit-stand"/>
-                <div class="absolute top-3 left-3 bg-red-600 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md shadow-xs">
-                  Ergonomía Activa &bull; Sit-Stand
-                </div>
-                <div class="absolute top-3 right-3 bg-slate-900/90 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">
-                  Motor Dual Eléctrico
-                </div>
-              </div>
-              <div class="p-6">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-primary">Salud Laboral</div>
-                <h3 class="text-xl font-extrabold text-slate-900 mt-0.5 group-hover:text-primary transition-colors">
-                  EMO-VITY &bull; Regulación en Altura
-                </h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed font-normal">
-                  Escritorios motorizados que permiten alternar cómodamente entre trabajar sentado y de pie. Panel digital táctil con 4 memorias de posición, movimiento extrasilencioso y sensor de colisión integrado.
-                </p>
-                <div class="mt-4 pt-4 border-t border-slate-100 space-y-1.5 text-xs text-slate-700">
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-emerald-600 text-[16px]">check</span>
-                    <span>Rango de elevación telescópica: 65 a 130 cm</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-emerald-600 text-[16px]">check</span>
-                    <span>Display digital táctil con memorias de altura</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-emerald-600 text-[16px]">check</span>
-                    <span>Sensor giroscópico de seguridad anticolisión</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="p-6 pt-0">
-              <a href="#solicitud-proyecto" onclick="selectSeries('Emo-Vity Sit-Stand')" class="w-full py-2.5 px-4 rounded-xl bg-primary hover:bg-crimson-deep text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-xs">
-                <span>Solicitar Oferta Emo-Vity</span>
-                <span class="material-symbols-outlined text-xs">arrow_forward</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- SERIE 3: Q-BOK (Pata Cuadrada Cerrada) -->
-          <article class="furniture-card bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-category="operativas">
-            <div>
-              <div class="relative h-64 overflow-hidden bg-slate-100">
-                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="Serie Q-Bok Emobok mesas estructura cerrada"/>
-                <div class="absolute top-3 left-3 bg-slate-900/90 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md backdrop-blur-md">
-                  Estructura Geométrica
-                </div>
-                <div class="absolute top-3 right-3 bg-sky-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">
-                  Alta Resistencia
-                </div>
-              </div>
-              <div class="p-6">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-primary">Diseño Arquitectónico</div>
-                <h3 class="text-xl font-extrabold text-slate-900 mt-0.5 group-hover:text-primary transition-colors">
-                  Q-BOK &bull; Solidez y Orden Visual
-                </h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed font-normal">
-                  Diseño de pata perimetral cerrada en tubo de acero de 50x50mm. Aporta una imagen arquitectónica sólida y ordenada a grandes oficinas abiertas, zonas técnicas y despachos compartidos.
-                </p>
-                <div class="mt-4 pt-4 border-t border-slate-100 space-y-1.5 text-xs text-slate-700">
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-emerald-600 text-[16px]">check</span>
-                    <span>Pata metálica en bucle cerrado de máxima estabilidad</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-emerald-600 text-[16px]">check</span>
-                    <span>Acabados en blanco polar, grafito y plata texturado</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-emerald-600 text-[16px]">check</span>
-                    <span>Compatibilidad con alas de retorno y cajoneras soporte</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="p-6 pt-0">
-              <a href="#solicitud-proyecto" onclick="selectSeries('Q-Bok')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-primary text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-xs">
-                <span>Solicitar Proyecto Q-Bok</span>
-                <span class="material-symbols-outlined text-xs">arrow_forward</span>
-              </a>
-            </div>
-          </article>
-
-          <!-- SERIE 4: EGO & T-FUSION (Dirección Ejecutiva) -->
           <article class="furniture-card bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-category="direccion">
             <div>
-              <div class="relative h-64 overflow-hidden bg-slate-100">
-                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" alt="Despachos ejecutivos y de dirección Emobok Ego"/>
-                <div class="absolute top-3 left-3 bg-slate-950 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md shadow-xs">
-                  Alta Dirección
-                </div>
-                <div class="absolute top-3 right-3 bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">
-                  Acabados Nobles
-                </div>
+              <div class="relative h-60 overflow-hidden bg-slate-100">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/emobok-gea.png'); ?>" alt="Despachos de dirección Emobok Gea"/>
               </div>
               <div class="p-6">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-primary">Línea Ejecutiva</div>
-                <h3 class="text-xl font-extrabold text-slate-900 mt-0.5 group-hover:text-primary transition-colors">
-                  EGO &bull; Despachos de Representación
-                </h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed font-normal">
-                  Mesas directivas de grandes dimensiones con tableros de 38mm de grosor, faldones de diseño y muebles credenza integrados. Cajas de conexión de aluminio anodizado para gestión total de dispositivos ejecutivos.
-                </p>
-                <div class="mt-4 pt-4 border-t border-slate-100 space-y-1.5 text-xs text-slate-700">
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-emerald-600 text-[16px]">check</span>
-                    <span>Dimensiones generosas: hasta 240 x 100 cm</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-emerald-600 text-[16px]">check</span>
-                    <span>Mueble de servicio o credenza con puertas y cajonera</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-emerald-600 text-[16px]">check</span>
-                    <span>Tonos roble tostado, nogal americano, negro y olmo</span>
-                  </div>
-                </div>
+                <h3 class="text-xl font-black text-slate-950">Despachos de Dirección</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Mesas ejecutivas, alas auxiliares y conjuntos de dirección con acabados en madera y metal adaptados a su espacio.</p>
               </div>
             </div>
-            <div class="p-6 pt-0">
-              <a href="#solicitud-proyecto" onclick="selectSeries('Ego Dirección')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-primary text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-xs">
-                <span>Solicitar Despacho de Dirección</span>
-                <span class="material-symbols-outlined text-xs">arrow_forward</span>
-              </a>
+            <div class="px-6 pb-6 pt-3 border-t border-slate-100">
+              <a href="#solicitud-proyecto" onclick="selectSeries('Despachos de Dirección')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-primary text-white font-bold text-xs flex items-center justify-center gap-2 transition"><span>Solicitar Presupuesto</span></a>
             </div>
           </article>
 
-          <!-- SERIE 5: PIRAMID & MENTOR (Reuniones & Aulas) -->
           <article class="furniture-card bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-category="reunion">
             <div>
-              <div class="relative h-64 overflow-hidden bg-slate-100">
-                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=800&q=80" alt="Mesas de juntas y conferencias Emobok Piramid"/>
-                <div class="absolute top-3 left-3 bg-slate-900/90 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md backdrop-blur-md">
-                  Salas de Juntas &amp; Reunión
-                </div>
-                <div class="absolute top-3 right-3 bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">
-                  Hasta 24 Plazas
-                </div>
+              <div class="relative h-60 overflow-hidden bg-slate-100">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/emobok-reuniones.png'); ?>" alt="Salas de reuniones y multiusos Emobok"/>
               </div>
               <div class="p-6">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-primary">Colaboración &amp; Audiovisual</div>
-                <h3 class="text-xl font-extrabold text-slate-900 mt-0.5 group-hover:text-primary transition-colors">
-                  PIRAMID &bull; Salas de Consejo y Juntas
-                </h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed font-normal">
-                  Grandes superficies de reunión modulares con pata piramidal inclinada. Integración oculta para tomas HDMI, USB y red conectadas a sistemas de pantalla interactiva y videoconferencia.
-                </p>
-                <div class="mt-4 pt-4 border-t border-slate-100 space-y-1.5 text-xs text-slate-700">
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-emerald-600 text-[16px]">check</span>
-                    <span>Formatos rectangulares, ovalados y en herradura</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-emerald-600 text-[16px]">check</span>
-                    <span>Cajas de conectividad multimedia empotradas</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-emerald-600 text-[16px]">check</span>
-                    <span>Mesas abatibles sobre ruedas para formación</span>
-                  </div>
-                </div>
+                <h3 class="text-xl font-black text-slate-950">Salas de Reuniones y Multiusos</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Mesas de juntas, formación y salas polivalentes en distintos formatos y capacidades para empresas y centros públicos.</p>
               </div>
             </div>
-            <div class="p-6 pt-0">
-              <a href="#solicitud-proyecto" onclick="selectSeries('Piramid Reuniones')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-primary text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-xs">
-                <span>Presupuesto Sala de Juntas</span>
-                <span class="material-symbols-outlined text-xs">arrow_forward</span>
-              </a>
+            <div class="px-6 pb-6 pt-3 border-t border-slate-100">
+              <a href="#solicitud-proyecto" onclick="selectSeries('Mesas Multiusos y Salas de Reuniones')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-primary text-white font-bold text-xs flex items-center justify-center gap-2 transition"><span>Solicitar Presupuesto</span></a>
             </div>
           </article>
 
-          <!-- SERIE 6: SILLERÍA ERGONÓMICA EN 1335 -->
+          <article class="furniture-card bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-category="recepcion">
+            <div>
+              <div class="relative h-60 overflow-hidden bg-slate-100">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/emobok-recepcion.jpg'); ?>" alt="Recepción y zonas comunes Emobok"/>
+              </div>
+              <div class="p-6">
+                <h3 class="text-xl font-black text-slate-950">Recepción y Zonas Comunes</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Mostradores de recepción, bancadas de espera y mobiliario auxiliar para entradas y zonas de atención.</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-slate-100">
+              <a href="#solicitud-proyecto" onclick="selectSeries('Recepción y Zonas Comunes')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-primary text-white font-bold text-xs flex items-center justify-center gap-2 transition"><span>Solicitar Presupuesto</span></a>
+            </div>
+          </article>
+
           <article class="furniture-card bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-category="silleria">
             <div>
-              <div class="relative h-64 overflow-hidden bg-slate-100 flex items-center justify-center p-4">
-                <img class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500" src="assets/img/portada-silleria.jpg" alt="Catálogo Sillería Ergonómica Pedregosa" onerror="this.src='https://images.unsplash.com/photo-1580481077195-c3a821a58875?auto=format&fit=crop&w=800&q=80';"/>
-                <div class="absolute top-3 left-3 bg-emerald-700 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-md shadow-xs">
-                  Ergonomía Certificada
-                </div>
-                <div class="absolute top-3 right-3 bg-slate-900 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs">
-                  Norma EN 1335
-                </div>
+              <div class="relative h-60 overflow-hidden bg-slate-100">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="<?php echo esc_url(home_url('/wp-content/uploads/2021/11/silla-operativa.png')); ?>" alt="Sillería de oficina"/>
               </div>
               <div class="p-6">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-primary">Sillas Operativas &amp; Confidentes</div>
-                <h3 class="text-xl font-extrabold text-slate-900 mt-0.5 group-hover:text-primary transition-colors">
-                  Sillería Ergonómica de Oficina
-                </h3>
-                <p class="text-xs text-slate-600 mt-2 leading-relaxed font-normal">
-                  Sillas de alta gama para jornadas intensivas de más de 8 horas. Mecanismo sincronizado autopesante, soporte lumbar activo 3D, brazos 4D y tapizados técnicos ignífugos de alta transpirabilidad.
-                </p>
-                <div class="mt-4 pt-4 border-t border-slate-100 space-y-1.5 text-xs text-slate-700">
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-emerald-600 text-[16px]">check</span>
-                    <span>Mecanismo sincro con bloqueo multiposición</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-emerald-600 text-[16px]">check</span>
-                    <span>Soporte lumbar regulable en altura y profundidad</span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-emerald-600 text-[16px]">check</span>
-                    <span>Brazos 4D con reposabrazos de poliuretano suave</span>
-                  </div>
-                </div>
+                <h3 class="text-xl font-black text-slate-950">Sillería de Oficina</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Sillas operativas ergonómicas, sillones de dirección, confidentes y sillería apilable para aulas o salas de espera.</p>
               </div>
             </div>
-            <div class="p-6 pt-0">
-              <a href="#solicitud-proyecto" onclick="selectSeries('Sillería Ergonómica')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-primary text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-xs">
-                <span>Consultar Modelos y Tarifas</span>
-                <span class="material-symbols-outlined text-xs">arrow_forward</span>
-              </a>
+            <div class="px-6 pb-6 pt-3 border-t border-slate-100">
+              <a href="#solicitud-proyecto" onclick="selectSeries('Sillería de Oficina')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-primary text-white font-bold text-xs flex items-center justify-center gap-2 transition"><span>Solicitar Presupuesto</span></a>
             </div>
           </article>
 
+          <article class="furniture-card bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-category="almacenaje">
+            <div>
+              <div class="relative h-60 overflow-hidden bg-slate-100">
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="<?php echo esc_url(home_url('/wp-content/uploads/2022/06/mobiliario-almacenaje.jpg')); ?>" alt="Armarios y almacenaje de oficina"/>
+              </div>
+              <div class="p-6">
+                <h3 class="text-xl font-black text-slate-950">Armarios y Almacenaje</h3>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Armarios metálicos y de melamina, cajoneras con cerradura, estanterías y soluciones de archivo para oficina.</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-3 border-t border-slate-100">
+              <a href="#solicitud-proyecto" onclick="selectSeries('Armarios y Almacenaje')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-primary text-white font-bold text-xs flex items-center justify-center gap-2 transition"><span>Solicitar Presupuesto</span></a>
+            </div>
+          </article>
         </div>
-
       </div>
     </section>
 
@@ -468,11 +292,11 @@ get_header();
               </div>
               <h3 class="text-base font-extrabold text-slate-900 mb-2">Fabricación Nacional</h3>
               <p class="text-xs text-slate-600 leading-relaxed">
-                Producción en planta Emobok (Écija, Sevilla) con certificados de calidad ISO y maderas con sello de sostenibilidad PEFC/FSC.
+                Producción nacional Emobok con acabados resistentes y tableros certificados para uso profesional intensivo.
               </p>
             </div>
             <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-bold text-slate-400">
-              Plazos estrictos garantizados
+              Plazos de fabricación ajustados
             </div>
           </div>
 
@@ -482,13 +306,13 @@ get_header();
               <div class="w-12 h-12 rounded-xl bg-red-50 text-primary flex items-center justify-center font-black text-lg mb-4">
                 04
               </div>
-              <h3 class="text-base font-extrabold text-slate-900 mb-2">Montaje Propio Homologado</h3>
+              <h3 class="text-base font-extrabold text-slate-900 mb-2">Montaje Propio según Zona</h3>
               <p class="text-xs text-slate-600 leading-relaxed">
-                Nuestros montadores profesionales entregan, ensamblan, nivelan cada puesto y retiran el 100% de los residuos para su reciclaje.
+                Realizamos suministro directo de mobiliario y, según ubicación geográfica, ofrecemos montaje propio en sus instalaciones.
               </p>
             </div>
             <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] font-bold text-slate-400">
-              Llave en mano &bull; Listo para trabajar
+              Suministro y montaje según zona
             </div>
           </div>
 
@@ -505,13 +329,13 @@ get_header();
         <div class="bg-gradient-to-r from-slate-950 to-slate-900 border border-slate-800 p-8 sm:p-10 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-8">
           <div class="flex items-center gap-6">
             <div class="w-20 h-28 flex-shrink-0 bg-white rounded-lg p-1 shadow-lg hidden sm:block">
-              <img src="assets/img/portada-emobok.jpg" alt="Catálogo Emobok Magazine" class="w-full h-full object-cover rounded"/>
+              <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/portada-emobok.jpg'); ?>" alt="Catálogo Emobok Magazine" class="w-full h-full object-cover rounded"/>
             </div>
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-red-400">Documentación Oficial de Fabricante</span>
               <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-1">Emobok Magazine 2026 &bull; Catálogo Completo</h3>
               <p class="text-slate-300 text-xs sm:text-sm mt-1 max-w-xl">
-                Descubra todas las medidas, muestras de color, opciones de electrificación y configuraciones técnicas disponibles en PDF de alta resolución.
+                Descubra todas las medidas, acabados, cartas de color y soluciones de mobiliario disponibles en PDF.
               </p>
             </div>
           </div>
@@ -545,15 +369,15 @@ get_header();
             </h2>
 
             <p class="text-sm text-slate-600 leading-relaxed font-normal">
-              Indíquenos las necesidades de su organización o el tipo de espacio a acondicionar. Un asesor especialista en mobiliario corporativo contactará con usted en menos de 24 horas laborables.
+              Indíquenos las necesidades de su organización o el tipo de espacio a acondicionar. Un asesor especialista en mobiliario de oficina contactará con usted en menos de 24 horas laborables.
             </p>
 
             <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
               <div class="flex items-start gap-3">
                 <span class="material-symbols-outlined text-primary text-xl mt-0.5">apartment</span>
                 <div>
-                  <div class="text-xs font-bold text-slate-900">Showroom y Oficinas Centrales</div>
-                  <div class="text-xs text-slate-600">Polígono Store &bull; C/ Gramil nº 8, 41008 Sevilla</div>
+                  <div class="text-xs font-bold text-slate-900">Atención Comercial Empresas</div>
+                  <div class="text-xs text-slate-600">Sevilla &bull; Proyectos y envíos a toda España</div>
                 </div>
               </div>
               <div class="flex items-start gap-3">
@@ -574,7 +398,7 @@ get_header();
 
             <div class="flex items-center gap-2 text-xs text-slate-500">
               <span class="material-symbols-outlined text-emerald-600 text-base">verified</span>
-              <span>Proveedor homologado para universidades, empresas privadas y mesas de contratación en Andalucía.</span>
+              <span>Suministro para universidades, empresas privadas y organismos públicos.</span>
             </div>
           </div>
 
@@ -591,12 +415,12 @@ get_header();
                   <label class="block text-xs font-bold text-slate-700 mb-1">Tipo de Proyecto / Espacio *</label>
                   <select id="form-space-type" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs bg-white text-slate-900 focus:outline-none focus:border-primary">
                     <option value="Oficina Completa / Proyecto Integral">Oficina Completa / Proyecto Integral</option>
-                    <option value="Mesas Operativas Bench (Organova / Q-Bok)">Mesas Operativas Bench (Organova / Q-Bok)</option>
-                    <option value="Mesas Regulables Sit-Stand (Emo-Vity)">Mesas Regulables Sit-Stand (Emo-Vity)</option>
-                    <option value="Despachos de Dirección (Ego / T-Fusion)">Despachos de Dirección (Ego / T-Fusion)</option>
-                    <option value="Salas de Juntas &amp; Reunión (Piramid)">Salas de Juntas &amp; Reunión (Piramid)</option>
-                    <option value="Sillería Ergonómica Certificada">Sillería Ergonómica Certificada</option>
-                    <option value="Aulas Digitales &amp; Centros Educativos">Aulas Digitales &amp; Centros Educativos</option>
+                    <option value="Mesas Operativas">Mesas Operativas</option>
+                    <option value="Mesas Multiusos y Salas de Reuniones">Mesas Multiusos y Salas de Reuniones</option>
+                    <option value="Despachos de Dirección">Despachos de Dirección</option>
+                    <option value="Recepción y Zonas Comunes">Recepción y Zonas Comunes</option>
+                    <option value="Sillería de Oficina">Sillería de Oficina</option>
+                    <option value="Armarios y Almacenaje">Armarios y Almacenaje</option>
                   </select>
                 </div>
 

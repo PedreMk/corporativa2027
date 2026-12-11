@@ -22,6 +22,15 @@ get_header();
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           <!-- Columna Izquierda: Historia y Valores -->
+          <?php
+          $qs_id = get_the_ID();
+          $qs_title = $qs_id ? get_post_meta($qs_id, '_ped_qs_title', true) : '';
+          if ($qs_title === '') $qs_title = '39 años equipando con rigor a empresas e instituciones públicas';
+          $qs_sub = $qs_id ? get_post_meta($qs_id, '_ped_qs_subtitle', true) : '';
+          if ($qs_sub === '') $qs_sub = 'Pedregosa S.L. nació con una clara vocación de servicio: aportar agilidad, solvencia técnica y asesoramiento cercano a organizaciones que necesitan operar sin interrupciones. Hoy somos un referente en el suministro integral de consumibles de impresión, equipamiento informático, mobiliario de oficina, tecnología educativa, regalos de empresa y servicios gestionados.';
+          $qs_img = $qs_id ? get_post_meta($qs_id, '_ped_qs_hero_image', true) : '';
+          if ($qs_img === '') $qs_img = pedregosa_get_option('ped_slide1_img', get_template_directory_uri() . '/assets/img/tecnico-impresora-encuadrado.jpg');
+          ?>
           <div class="lg:col-span-7 space-y-6">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-primary-container">
               <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
@@ -29,16 +38,16 @@ get_header();
             </div>
 
             <h1 class="text-3xl md:text-5xl font-extrabold text-on-surface tracking-tight leading-tight">
-              Más de 35 años equipando con rigor a empresas e instituciones públicas
+              <?php echo esc_html($qs_title); ?>
             </h1>
 
             <p class="text-base md:text-lg text-on-surface-variant leading-relaxed font-normal">
-              Pedregosa S.L. nació con una clara vocación de servicio: aportar agilidad, solvencia técnica y asesoramiento cercano a organizaciones que necesitan operar sin interrupciones. Hoy somos un referente regional e interautonómico en el suministro integral de consumibles de impresión, equipamiento informático, mobiliario corporativo, tecnología educativa y servicios gestionados.
+              <?php echo esc_html($qs_sub); ?>
             </p>
 
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-border">
               <div class="p-4 rounded-xl bg-white border border-slate-border">
-                <div class="text-2xl font-extrabold text-primary">+35 Años</div>
+                <div class="text-2xl font-extrabold text-primary">39 Años</div>
                 <div class="text-xs text-on-surface-variant mt-1 font-medium">De experiencia directa</div>
               </div>
               <div class="p-4 rounded-xl bg-white border border-slate-border">
@@ -56,12 +65,12 @@ get_header();
           <!-- Columna Derecha: Foto de Instalaciones y Sede -->
           <div class="lg:col-span-5">
             <div class="relative rounded-2xl overflow-hidden border border-slate-border shadow-2xl bg-inverse-surface aspect-[4/3] group">
-              <img class="w-full h-full object-cover img-right-bottom group-hover:scale-105 transition-transform duration-700" style="object-position: right bottom !important; object-fit: cover !important;" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/fachada-gramil.jpg" alt="Instalaciones Pedregosa Calle Gramil Sevilla"/>
+              <img class="w-full h-full object-cover img-right-bottom group-hover:scale-105 transition-transform duration-700" style="object-position: right bottom !important; object-fit: cover !important;" src="<?php echo esc_url($qs_img); ?>" alt="Pedregosa S.L. Sevilla"/>
               <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/85 via-transparent to-transparent pointer-events-none"></div>
               <div class="absolute bottom-5 left-5 right-5 bg-inverse-surface/90 backdrop-blur-md p-4 rounded-xl border border-white/10 text-white">
                 <div class="text-xs font-bold text-primary-fixed uppercase tracking-wider mb-0.5">Sede Central en Sevilla</div>
-                <div class="text-sm font-bold">Calle Gramil 8 • Polígono Store, 41008 Sevilla</div>
-                <div class="text-xs text-white/70 mt-1">Sede corporativa, gestión administrativa y atención comercial B2B</div>
+                <div class="text-sm font-bold">Sevilla &bull; Cobertura en toda España</div>
+                <div class="text-xs text-white/70 mt-1">Gestión administrativa y atención comercial B2B telefónica y online</div>
               </div>
             </div>
           </div>
@@ -92,13 +101,17 @@ get_header();
                 <span class="material-symbols-outlined text-2xl">apartment</span>
               </div>
               <div class="text-xs font-bold uppercase tracking-wider text-primary mb-1">Sede Corporativa &amp; Comercial</div>
-              <h3 class="text-xl font-bold text-on-surface mb-3">Calle Gramil nº 8 · Polígono Store (Sevilla)</h3>
+              <h3 class="text-xl font-bold text-on-surface mb-3">Sevilla &bull; Atención a Empresas en toda España</h3>
               <p class="text-sm text-on-surface-variant leading-relaxed">
                 Nuestras oficinas centrales en Sevilla albergan el departamento de compras corporativas, licitaciones públicas y acuerdos marco, soporte técnico preventa y atención personalizada para PYMES, grandes empresas y administraciones públicas.
               </p>
             </div>
-            <div class="mt-6 pt-4 border-t border-slate-border/60 flex items-center justify-between text-xs font-bold text-on-surface">
-              <span class="flex items-center gap-1.5"><span class="material-symbols-outlined text-primary text-[18px]">call</span> 954 36 80 11</span>
+            <div class="mt-6 pt-4 border-t border-slate-border/60 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-on-surface">
+              <div class="flex items-center gap-3">
+                <a href="<?php echo pedregosa_phone_link(); ?>" class="flex items-center gap-1.5 hover:text-primary transition-colors"><span class="material-symbols-outlined text-primary text-[18px]">call</span> <?php echo pedregosa_phone(); ?></a>
+                <span class="text-slate-300">|</span>
+                <a href="<?php echo pedregosa_mobile_link(); ?>" class="flex items-center gap-1.5 hover:text-primary transition-colors"><span class="material-symbols-outlined text-emerald-600 text-[18px]">smartphone</span> <?php echo pedregosa_mobile(); ?></a>
+              </div>
               <span class="text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">Horario: L-J 8:30-17:30 | V 8:00-15:00</span>
             </div>
           </div>
@@ -176,9 +189,13 @@ get_header();
           Contacte directamente con nuestro equipo de Sevilla. Evaluaremos sus necesidades operativas para ofrecerle la solución más eficiente al mejor coste garantizado.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
-          <a href="tel:954368011" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-primary-container hover:bg-crimson-deep text-white font-bold text-sm shadow-md transition-all">
+          <a href="<?php echo pedregosa_phone_link(); ?>" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-primary-container hover:bg-crimson-deep text-white font-bold text-sm shadow-md transition-all">
             <span class="material-symbols-outlined text-[18px]">call</span>
-            <span>Llamar al 954 36 80 11</span>
+            <span>Llamar al <?php echo pedregosa_phone(); ?></span>
+          </a>
+          <a href="<?php echo pedregosa_mobile_link(); ?>" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all">
+            <span class="material-symbols-outlined text-[18px]">smartphone</span>
+            <span>Móvil: <?php echo pedregosa_mobile(); ?></span>
           </a>
           <a href="mailto:pedidos@pedregosa.es" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-on-surface border border-slate-border font-bold text-sm shadow-xs transition-all">
             <span class="material-symbols-outlined text-[18px]">mail</span>

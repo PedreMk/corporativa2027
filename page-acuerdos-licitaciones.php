@@ -22,23 +22,30 @@ get_header();
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         
+        <?php
+        $lic_id = get_the_ID();
+        $lic_val = function($k, $d) use ($lic_id) {
+            $v = $lic_id ? get_post_meta($lic_id, $k, true) : '';
+            return ($v !== '') ? $v : $d;
+        };
+        ?>
         <div class="lg:col-span-8 space-y-6">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-400/30">
             <span class="material-symbols-outlined text-sm">account_balance</span>
-            Homologación Oficial &bull; Sector Público Andaluz
+            <?php echo esc_html($lic_val('_ped_lic_badge', 'Homologación Oficial • Sector Público')); ?>
           </div>
 
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
-            Solvencia técnica, rigor normativo y suministro homologado para la Administración Pública
+            <?php echo esc_html($lic_val('_ped_lic_title', 'Solvencia técnica, rigor normativo y suministro homologado para la Administración Pública')); ?>
           </h1>
 
           <p class="text-base md:text-lg text-slate-300 leading-relaxed font-normal">
-            Más de 35 años aportando cumplimiento estricto de pliegos técnicos, tramitación administrativa ágil con códigos DIR3 y logística capilar descentralizada para universidades, consejerías, agencias públicas y corporaciones locales en toda Andalucía.
+            <?php echo esc_html($lic_val('_ped_lic_subtitle', '39 años aportando cumplimiento estricto de pliegos técnicos, tramitación administrativa ágil con códigos DIR3 y logística capilar descentralizada para universidades, consejerías, agencias públicas y corporaciones locales en casi toda la península ibérica.')); ?>
           </p>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-800">
             <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700">
-              <div class="text-xl font-extrabold text-amber-300">+35 Años</div>
+              <div class="text-xl font-extrabold text-amber-300">39 Años</div>
               <div class="text-[11px] text-slate-300 mt-0.5">En Licitaciones Oficiales</div>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700">
@@ -64,13 +71,13 @@ get_header();
                 <span class="material-symbols-outlined text-2xl">verified</span>
               </div>
               <div>
-                <h3 class="font-bold text-sm text-white">Unidad de Contratación</h3>
+                <h3 class="font-bold text-sm text-white"><?php echo esc_html($lic_val('_ped_lic_card_title', 'Unidad de Contratación')); ?></h3>
                 <div class="text-xs text-slate-400">Atención a Técnicos de Compras</div>
               </div>
             </div>
 
             <p class="text-xs text-slate-300 leading-snug">
-              Asesoría técnica para redacción de pliegos, memorias valoradas, muestras homologadas y consultas de expedientes.
+              <?php echo esc_html($lic_val('_ped_lic_card_desc', 'Asesoría técnica para redacción de pliegos, memorias valoradas, muestras homologadas y consultas de expedientes.')); ?>
             </p>
 
             <div class="space-y-2 pt-2 border-t border-white/10 text-xs">
@@ -84,7 +91,7 @@ get_header();
               </div>
               <div class="flex items-center justify-between p-2 rounded-lg bg-white/5">
                 <span class="text-slate-400">NIF / CIF:</span>
-                <span class="font-mono font-bold text-amber-300">B-41228227</span>
+                <span class="font-mono font-bold text-amber-300"><?php echo pedregosa_cif(); ?></span>
               </div>
             </div>
 
@@ -139,10 +146,10 @@ get_header();
               Adjudicación continuada para el suministro de equipos portátiles, puestos de trabajo de laboratorio, pantallas interactivas y consumibles originales para facultades, departamentos e institutos universitarios de investigación.
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
-              <div class="flex items-center gap-2 text-slate-700"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span> Entrega piso a piso en 4 Campus</div>
-              <div class="flex items-center gap-2 text-slate-700"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span> Tiempos de respuesta SAT in situ &lt; 24h</div>
-              <div class="flex items-center gap-2 text-slate-700"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span> Facturación telemática por códigos DIR3</div>
-              <div class="flex items-center gap-2 text-slate-700"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span> Certificación de recepción técnica 100%</div>
+              <div class="flex items-center gap-2 text-slate-700"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span> Entrega en su oficina o delegaciones</div>
+              <div class="flex items-center gap-2 text-slate-700"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span> Garantías y ampliaciones de garantías oficiales</div>
+              <div class="flex items-center gap-2 text-slate-700"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span> Ofertas y documentación adaptadas a cada pliego</div>
+              <div class="flex items-center gap-2 text-slate-700"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span> Entrega de albaranes digitales</div>
             </div>
           </div>
           <div class="lg:w-5/12 w-full">

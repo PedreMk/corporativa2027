@@ -5,7 +5,7 @@
  */
 if (!defined('ABSPATH')) exit;
 ?>
-<section class="relative w-full pt-12 pb-16 bg-surface border-b border-slate-border overflow-hidden">
+<section class="relative w-full pt-6 pb-8 md:pt-12 md:pb-16 bg-surface border-b border-slate-border overflow-hidden">
   <div class="max-w-[1440px] mx-auto px-4 md:px-8">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
       
@@ -52,7 +52,7 @@ if (!defined('ABSPATH')) exit;
           <div class="absolute bottom-5 left-5 right-5 bg-inverse-surface/90 backdrop-blur-md p-4 rounded-xl border border-white/10 text-white">
             <div class="text-xs font-bold text-sky-400 uppercase tracking-wider mb-0.5">Entornos Educativos y Corporativos</div>
             <div class="text-sm font-bold">Proyectos Llave en Mano para Instituciones</div>
-            <div class="text-xs text-white/70 mt-1">Garantía oficial y suministro homologado en toda Andalucía</div>
+            <div class="text-xs text-white/70 mt-1">Garantía oficial y suministro en casi toda la península ibérica</div>
           </div>
         </div>
       </div>

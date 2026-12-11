@@ -216,7 +216,7 @@ if (!defined('ABSPATH') || !is_user_logged_in() || !current_user_can('manage_opt
       <div class="grid grid-cols-1 gap-2">
         <button type="button" id="ped-open-calculator-btn" class="w-full py-2.5 px-3 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition cursor-pointer">
           <span class="material-symbols-outlined text-[16px]">calculate</span>
-          <span>Calculadora Ahorro Coste por Copia</span>
+          <span>Calculadora Ahorro Servicios Gestionados de Impresión</span>
         </button>
         <button type="button" id="ped-open-face-btn" class="w-full py-2.5 px-3 rounded-lg bg-sky-700 hover:bg-sky-800 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs transition cursor-pointer">
           <span class="material-symbols-outlined text-[16px]">gavel</span>
@@ -442,7 +442,7 @@ if (!defined('ABSPATH') || !is_user_logged_in() || !current_user_can('manage_opt
       <div class="flex items-center gap-2.5">
         <span class="material-symbols-outlined text-amber-300 text-2xl">calculate</span>
         <div>
-          <h3 class="font-extrabold text-sm leading-tight text-white">Calculadora de Ahorro en Coste por Copia</h3>
+          <h3 class="font-extrabold text-sm leading-tight text-white">Calculadora de Ahorro en Servicios Gestionados de Impresión</h3>
           <p class="text-[11px] text-white/80">Flotas Gestionadas Oficiales HP &amp; Brother con Mantenimiento</p>
         </div>
       </div>
@@ -913,7 +913,7 @@ Teléfono: 954 36 80 11`;
 
   if (openCalcBtn) openCalcBtn.addEventListener("click", openCalc);
 
-  // Escuchar cualquier botón "Auditar Coste por Copia" en la web
+  // Escuchar cualquier botón "Auditar Servicios Gestionados de Impresión" en la web
   document.querySelectorAll(".ped-open-calc-btn, [data-open-calc='true']").forEach(btn => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
@@ -1029,7 +1029,7 @@ Teléfono: 954 36 80 11`;
         feedbackEl.classList.remove("hidden");
       }
 
-      const subject = encodeURIComponent(`Solicitud de Auditoría Coste por Copia - ${company}`);
+      const subject = encodeURIComponent(`Solicitud de Auditoría Servicios Gestionados de Impresión - ${company}`);
       const body = encodeURIComponent(
 `DATOS DE SOLICITUD DE COSTE POR COPIA (PEDREGOSA S.L.):
 

@@ -36,8 +36,8 @@ if (!defined('ABSPATH')) exit;
         <span class="font-bold text-sm text-slate-900 uppercase tracking-wider">Soluciones y Servicios</span>
         <ul class="flex flex-col gap-2 text-xs text-slate-600">
           <li><a class="hover:text-primary transition-colors" href="<?php echo esc_url(home_url('/consumibles-e-impresoras/')); ?>">Consumibles de Impresión y Tóner</a></li>
-          <li><a class="hover:text-primary transition-colors" href="<?php echo esc_url(home_url('/coste-por-copia/')); ?>">Sistemas de Impresión y Coste por Copia</a></li>
-          <li><a class="hover:text-primary transition-colors" href="<?php echo esc_url(home_url('/informatica/')); ?>">Informática y Servidores IT</a></li>
+          <li><a class="hover:text-primary transition-colors" href="<?php echo esc_url(home_url('/coste-por-copia/')); ?>">Sistemas de Impresión y Servicios Gestionados de Impresión</a></li>
+          <li><a class="hover:text-primary transition-colors" href="<?php echo esc_url(home_url('/informatica/')); ?>">Informática Profesional IT</a></li>
           <li><a class="hover:text-primary transition-colors" href="<?php echo esc_url(home_url('/audiovisuales/')); ?>">Audiovisuales e Integración</a></li>
           <li><a class="hover:text-primary transition-colors" href="<?php echo esc_url(home_url('/mobiliario-de-oficina/')); ?>">Mobiliario de Oficina y Mesas</a></li>
           <li><a class="hover:text-primary transition-colors" href="<?php echo esc_url(home_url('/mobiliario-e-instalaciones-de-oficina/')); ?>">Instalaciones y Proyectos</a></li>
@@ -53,7 +53,7 @@ if (!defined('ABSPATH')) exit;
           <li><a class="hover:text-primary transition-colors font-semibold flex items-center gap-1 text-primary" href="<?php echo pedregosa_shop_url(); ?>" target="_blank"><span class="material-symbols-outlined text-xs">shopping_bag</span> Tienda Informática Online</a></li>
           <li><a class="hover:text-primary transition-colors" href="<?php echo esc_url(home_url('/catalogos/')); ?>">Catálogo General 30.000 Ref.</a></li>
           <li><a class="hover:text-primary transition-colors" href="<?php echo esc_url(home_url('/catalogos/')); ?>">Fichas Técnicas y Homologaciones</a></li>
-          <li><a class="hover:text-primary transition-colors" href="<?php echo pedregosa_shop_url(); ?>login" target="_blank">Portal de Compras B2B</a></li>
+          <li><a class="hover:text-primary transition-colors" href="<?php echo pedregosa_shop_url(); ?>login" target="_blank">Portal de Compras Empresas</a></li>
           <li><a class="hover:text-primary transition-colors" href="<?php echo esc_url(home_url('/quienes-somos/')); ?>">Sede y Modelo Logístico</a></li>
         </ul>
       </div>
@@ -66,10 +66,17 @@ if (!defined('ABSPATH')) exit;
           Sevilla (España)
         </p>
         <div class="flex flex-col gap-1.5 text-xs text-slate-600 pt-1">
-          <a class="flex items-center gap-1.5 font-bold text-slate-900 hover:text-primary transition-colors" href="<?php echo pedregosa_phone_link(); ?>">
-            <span class="material-symbols-outlined text-primary text-[15px]">call</span>
-            <span>Tel: <?php echo pedregosa_phone(); ?></span>
-          </a>
+          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <a class="flex items-center gap-1.5 font-bold text-slate-900 hover:text-primary transition-colors" href="<?php echo pedregosa_phone_link(); ?>">
+              <span class="material-symbols-outlined text-primary text-[15px]">call</span>
+              <span><?php echo pedregosa_phone(); ?></span>
+            </a>
+            <span class="text-slate-300">|</span>
+            <a class="flex items-center gap-1 font-bold text-slate-900 hover:text-primary transition-colors" href="<?php echo pedregosa_mobile_link(); ?>">
+              <span class="material-symbols-outlined text-emerald-600 text-[15px]">smartphone</span>
+              <span><?php echo pedregosa_mobile(); ?></span>
+            </a>
+          </div>
           <a class="flex items-center gap-1.5 hover:text-primary transition-colors" href="mailto:<?php echo pedregosa_email(); ?>">
             <span class="material-symbols-outlined text-primary text-[15px]">mail</span>
             <span><?php echo pedregosa_email(); ?></span>
@@ -114,7 +121,9 @@ if (is_user_logged_in() && current_user_can('manage_options') && file_exists(get
 
   document.addEventListener('DOMContentLoaded', function() {
     // 1. Clics hacia Tiendas Online (Paso crítico del Funnel: Web -> PrestaShop)
-    document.querySelectorAll('a[href*="tienda.pedregosa.es"], a[href*="oficina.pedregosa.es"]').forEach(function(el) {
+    document.querySelectorAll('a[href*="tienda.pedregosa.es"], a[href*="oficina.pedregosa.es"], a[href*="chap.pedregosa.es"], a[href*="b2b.pedregosa.es"]').forEach(function(el) {
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener noreferrer');
       el.addEventListener('click', function() {
         var url = el.href || '';
         pushEvent('clic_ir_a_tienda', {
@@ -135,7 +144,7 @@ if (is_user_logged_in() && current_user_can('manage_options') && file_exists(get
       });
     });
 
-    // 3. Uso de Calculadora Coste por Copia & Envío de Auditoría
+    // 3. Uso de Calculadora Servicios Gestionados de Impresión & Envío de Auditoría
     var calcSlider = document.getElementById('calc-volume-slider');
     if (calcSlider) {
       calcSlider.addEventListener('change', function() {
@@ -152,11 +161,55 @@ if (is_user_logged_in() && current_user_can('manage_options') && file_exists(get
       });
     }
 
-    // 4. Envío de Formularios B2B / Mobiliario
+    // 4. Envío de Formularios B2B / Mobiliario + AJAX con origen identificado
+    document.querySelectorAll('form.pedregosa-ajax-form').forEach(function(form) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var btn = form.querySelector('button[type="submit"]');
+        var fb = form.querySelector('.ped-form-feedback');
+        var origBtnHtml = btn ? btn.innerHTML : '';
+        if (btn) { btn.disabled = true; btn.innerHTML = '<span>Enviando...</span>'; }
+
+        var fd = new FormData(form);
+        fd.append('action', 'pedregosa_send_lead');
+        fd.append('origen_url', window.location.href);
+
+        fetch('<?php echo esc_url(admin_url('admin-ajax.php')); ?>', {
+          method: 'POST',
+          body: fd
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(res) {
+          if (fb) {
+            fb.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'bg-emerald-50', 'text-emerald-800');
+            if (res && res.success) {
+              fb.classList.add('bg-emerald-50', 'text-emerald-800');
+              fb.textContent = (res.data && res.data.message) ? res.data.message : 'Solicitud enviada correctamente.';
+              form.reset();
+            } else {
+              fb.classList.add('bg-red-50', 'text-red-700');
+              fb.textContent = (res && res.data && res.data.message) ? res.data.message : 'No se pudo enviar. Llámenos al 954 36 80 11.';
+            }
+          }
+        })
+        .catch(function() {
+          if (fb) {
+            fb.classList.remove('hidden');
+            fb.classList.add('bg-red-50', 'text-red-700');
+            fb.textContent = 'Error de conexión. Puede escribirnos a pedidos@pedregosa.es o llamar al 954 36 80 11.';
+          }
+        })
+        .finally(function() {
+          if (btn) { btn.disabled = false; btn.innerHTML = origBtnHtml; }
+        });
+      });
+    });
+
     document.querySelectorAll('form').forEach(function(form) {
       form.addEventListener('submit', function() {
+        var origenInput = form.querySelector('input[name="origen_formulario"]');
         pushEvent('generate_lead', {
-          form_id: form.id || 'formulario_corporativo',
+          form_id: form.id || (origenInput ? origenInput.value : 'formulario_corporativo'),
           page_path: window.location.pathname
         });
       });

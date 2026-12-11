@@ -41,7 +41,7 @@ function pedregosa_customize_register($wp_customize) {
             'stitch' => __('Demo 1: Corporativa B2B & Sector Público (Base Oficial)', 'pedregosa-corporate'),
             'tech'   => __('Demo 2: IT & Hardware Tech-First (Equipos y Movilidad)', 'pedregosa-corporate'),
             'visual' => __('Demo 3: Proyectos Audiovisuales & Tecnología Educativa', 'pedregosa-corporate'),
-            'mps'    => __('Demo 4: Impresión Gestionada & Coste por Copia (MPS)', 'pedregosa-corporate'),
+            'mps'    => __('Demo 4: Impresión Gestionada & Servicios Gestionados de Impresión', 'pedregosa-corporate'),
         ],
     ]);
 
@@ -57,9 +57,11 @@ function pedregosa_customize_register($wp_customize) {
     $company_fields = [
         'ped_phone'        => ['label' => 'Teléfono Comercial', 'default' => '954 36 80 11'],
         'ped_phone_link'   => ['label' => 'Enlace Teléfono (tel:)', 'default' => 'tel:954368011'],
+        'ped_mobile'       => ['label' => 'Teléfono Móvil / WhatsApp B2B', 'default' => '624 82 58 68'],
+        'ped_mobile_link'  => ['label' => 'Enlace Móvil (tel:)', 'default' => 'tel:+34624825868'],
         'ped_email'        => ['label' => 'Email de Pedidos y Presupuestos B2B', 'default' => 'pedidos@pedregosa.es'],
         'ped_email_concurso' => ['label' => 'Email de Concursos y Licitaciones', 'default' => 'concurso@pedregosa.es'],
-        'ped_address'      => ['label' => 'Dirección de Sede Central', 'default' => 'Polígono Store, C/ Gramil nº 8, 41008 Sevilla'],
+        'ped_address'      => ['label' => 'Ubicación / Cobertura (sin dirección física pública)', 'default' => 'Sevilla · Atención a Empresas en toda España'],
         'ped_schedule'     => ['label' => 'Horario Comercial', 'default' => 'L-J 8:30 - 17:30 | V 8:00 - 15:00'],
     ];
 
@@ -84,19 +86,19 @@ function pedregosa_customize_register($wp_customize) {
             'section'    => 'ped_section_hero',
             'sec_title'  => __('🖼️ Slide 1: Portada Corporativa B2B', 'pedregosa-corporate'),
             'priority'   => 30,
-            'badge'      => 'PROVEEDOR HOMOLOGADO B2B & SECTOR PÚBLICO',
+            'badge'      => 'PROVEEDOR PARA EMPRESAS Y ADMINISTRACIÓN',
             'badge_sub'  => 'Soluciones para PYMES, Grandes Cuentas y Administraciones',
             'title'      => 'Soluciones integrales en <span class="text-primary-container">Impresión</span>, Oficina y <span class="text-primary-container">Tecnología</span> para su empresa.',
-            'desc'       => 'Centralice sus compras en un único proveedor de máxima solvencia técnica. Más de 35 años aprovisionando con rigor a administraciones públicas, universidades y aportando agilidad, precios directos y asesoría personalizada a PYMES y sector privado. Catálogo con más de 30.000 referencias y entregas 24/48h.',
-            'tags'       => '+35 Años de Experiencia | 30.000+ Referencias | Entrega 24/48h Península',
+            'desc'       => 'Centralice sus compras en un único proveedor de máxima solvencia técnica. Más de 39 años aprovisionando con rigor a administraciones públicas, universidades y aportando agilidad, precios directos y asesoría personalizada a PYMES y sector privado. Catálogo con más de 30.000 referencias y entregas 24/48h.',
+            'tags'       => '39 Años de Experiencia | 30.000+ Referencias | Entrega 24/48h Península',
             'btn1_text'  => 'Solicitar Presupuesto Corporativo',
             'btn1_url'   => '#contacto',
             'btn2_text'  => 'Explorar Portales Online',
             'btn2_url'   => '#servicios',
-            'microcopy'  => '¿Consultas o stock crítico? Llámenos al 954 36 80 11 | Atención comercial directa L-V',
-            'img'        => get_template_directory_uri() . '/assets/img/fachada-gramil.jpg',
-            'card_badge' => 'Sede Central • Polígono Store (Sevilla)',
-            'card_title' => 'Polígono Store, C/ Gramil nº 8, 41008 Sevilla',
+            'microcopy'  => '¿Consultas o stock crítico? Llámenos al 954 36 80 11 / 624 82 58 68 | Atención comercial directa L-V',
+            'img'        => get_template_directory_uri() . '/assets/img/tecnico-impresora-encuadrado.jpg',
+            'card_badge' => 'Sede Central • Sevilla',
+            'card_title' => 'Atención B2B y Administración Pública',
             'card_sub'   => 'Conexión telemática directa con almacenes oficiales de fabricantes en España',
         ],
         2 => [
@@ -233,9 +235,9 @@ function pedregosa_customize_register($wp_customize) {
     ]);
 
     $metrics = [
-        ['key' => 'ped_m1', 'num' => '+35 Años', 'label' => 'Liderazgo Continuo (desde 1987)'],
-        ['key' => 'ped_m2', 'num' => '+50.000', 'label' => 'Pedidos B2B Gestionados al Año'],
-        ['key' => 'ped_m3', 'num' => '+30.000', 'label' => 'Refs. Catálogo Multimarca Homologado'],
+        ['key' => 'ped_m1', 'num' => '39 Años', 'label' => 'Liderazgo Continuo (desde 1987)'],
+        ['key' => 'ped_m2', 'num' => '+5.000', 'label' => 'Pedidos Gestionados al Año'],
+        ['key' => 'ped_m3', 'num' => '+30.000', 'label' => 'Refs. Catálogo Multimarca'],
         ['key' => 'ped_m4', 'num' => '24/48 Horas', 'label' => 'Entrega Rápida en Andalucía e Iberia'],
     ];
 
@@ -283,7 +285,7 @@ function pedregosa_customize_register($wp_customize) {
     // 6. CALCULADORA COSTE POR COPIA (TERMÓMETRO SOLO ADMIN)
     // =========================================================================
     $wp_customize->add_section('ped_section_cpc', [
-        'title'       => __('🌡️ Calculadora Coste por Copia (Termómetro)', 'pedregosa-corporate'),
+        'title'       => __('🌡️ Calculadora Servicios Gestionados de Impresión (Termómetro)', 'pedregosa-corporate'),
         'description' => __('Control interno (invisible para el cliente) para ajustar la tendencia de ahorro mostrada en la calculadora.<br><br><strong>Números usados en el cálculo:</strong><br>• B/N (85%): <strong>0,028 €/pág</strong> tradicional<br>• Mixto Color (40%): <strong>0,052 €/pág</strong> tradicional<br>• Intensivo Color (70%): <strong>0,088 €/pág</strong> tradicional<br>• Formato A3 departamental: recargo <strong>×1,18 (+18%)</strong><br>• Tendencias: <strong>Bajo = 20%</strong> · <strong>Medio = 32%</strong> · <strong>Alto = 45%</strong> de ahorro sobre el coste tradicional.', 'pedregosa-corporate'),
         'panel'       => 'pedregosa_options_panel',
         'priority'    => 60,

@@ -9,17 +9,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-// Añadir submenú en Apariencia
-function pedregosa_add_demo_importer_menu() {
-    add_theme_page(
-        __('Demos Pedregosa 3.0', 'pedregosa-corporate'),
-        __('⚡ Demos Pedregosa 3.0', 'pedregosa-corporate'),
-        'manage_options',
-        'pedregosa-demo-importer',
-        'pedregosa_render_demo_importer_page'
-    );
-}
-add_action('admin_menu', 'pedregosa_add_demo_importer_menu');
+// Registrado dentro del menú agrupado "Pedregosa 3.0" en inc/content-editor.php
 
 // Procesar importación vía POST
 function pedregosa_handle_demo_import() {
@@ -150,9 +140,9 @@ function pedregosa_handle_demo_import() {
                 'menu-item-type'    => 'custom',
                 'menu-item-status'  => 'publish',
             ]);
-            // 5. Ventajas B2B
+            // 5. Ventajas Empresas
             wp_update_nav_menu_item($menu_id, 0, [
-                'menu-item-title'   => 'Ventajas B2B',
+                'menu-item-title'   => 'Ventajas Empresas',
                 'menu-item-url'     => home_url('/#ventajas-b2b'),
                 'menu-item-type'    => 'custom',
                 'menu-item-status'  => 'publish',
@@ -194,7 +184,7 @@ function pedregosa_render_demo_importer_page() {
             'preview_url' => home_url('/preview-carrusel.html'),
         ],
         'mps' => [
-            'name'        => 'Demo 4: Impresión Gestionada & Coste por Copia (MPS)',
+            'name'        => 'Demo 4: Impresión Gestionada & Servicios Gestionados de Impresión',
             'desc'        => 'Enfoque en flotas de impresión HP/Brother/Epson, coste por página, auditoría de ahorro y mantenimiento integral.',
             'badge'       => 'Pago por Uso',
             'preview_url' => home_url('/preview-carrusel.html'),

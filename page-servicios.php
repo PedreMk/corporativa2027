@@ -10,205 +10,33 @@ global $post;
 $slug = $post ? $post->post_name : '';
 $post_id = $post ? $post->ID : 0;
 
-// Configuración de contenidos por servicio
-$servicios = [
-    'audiovisuales' => [
-        'badge' => 'División Audiovisual & Colaboración',
-        'badge_color' => 'bg-badge-accent-blue',
-        'title' => 'Audiovisuales e Integración Multimedia',
-        'subtitle' => 'Diseño e integración de salas ejecutivas, sistemas de videoconferencia Microsoft Teams y Zoom Rooms, pantallas táctiles y cartelería digital para administraciones públicas y empresas.',
-        'hero_image' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuBQUIEobhZtr4BoI6HCihb221vwQwVdQrAzrFFy2Q8oD4oQreo7YsTFGr8XlG8kWOxYuhRsRM2qqEH9S6d2TQVT7CLu3kDf9BWL4JwSv8-qWgAuLJuXOoeOOhDFniWvrmdU-4-SrdYbH-RwHVfO6sg1ptdReUmbpwLR5umZ5QTAcIdr6d-UwpBcs6ybtgPuKPzb9s8U5n_cpz2jyvFuvEg3yx8XojfihMkMYR4kuEcIA9w71DilGBRAYQ',
-        'highlight_stat' => 'Más de 350 salas integradas',
-        'features' => [
-            [
-                'icon' => 'videocam',
-                'title' => 'Salas de Reuniones & Videoconferencia',
-                'desc' => 'Sistemas homologados con cámaras 4K PTZ, micrófonos con cancelación de ruido ambiental por IA y altavoces de sala integrados.'
-            ],
-            [
-                'icon' => 'tv',
-                'title' => 'Cartelería Digital & Gran Formato',
-                'desc' => 'Tótems interactivos, pantallas de recepción y software centralizado para difusión de contenidos dinámicos en sedes y edificios públicos.'
-            ],
-            [
-                'icon' => 'touch_app',
-                'title' => 'Monitores Interactivos Táctiles',
-                'desc' => 'Paneles táctiles multitoque de 65", 75" y 86" con resolución 4K y herramientas colaborativas de anotación en tiempo real.'
-            ],
-            [
-                'icon' => 'build_circle',
-                'title' => 'Instalación y Puesta en Marcha Llave en Mano',
-                'desc' => 'Equipo propio de instaladores certificados. Cableado estructurado oculto, configuración de red y soporte técnico posterior.'
-            ]
-        ],
-        'catalog_link' => '#contacto-b2b',
-        'catalog_text' => 'Solicitar Consultoría Técnica'
-    ],
-    'consumibles-e-impresoras' => [
-        'badge' => 'Especialidad Histórica Homologada',
-        'badge_color' => 'bg-primary-container',
-        'title' => 'Consumibles, Impresoras y Pago por Copia',
-        'subtitle' => 'El mayor catálogo de tóner, tinta y consumibles en Andalucía. Especialistas en flotas gestionadas HP Managed y Xerox con ahorro demostrado de hasta un 30% en costes de impresión.',
-        'hero_image' => '<?php echo get_template_directory_uri(); ?>/assets/img/tecnico-impresora-encuadrado.jpg',
-        'highlight_stat' => 'Stock permanente de +10.000 referencias',
-        'features' => [
-            [
-                'icon' => 'print',
-                'title' => 'Tóner y Tinta Original Homologada',
-                'desc' => 'Garantía oficial de los principales fabricantes del mercado: HP, Brother, Epson, Xerox, Kyocera y Canon con entrega inmediata.'
-            ],
-            [
-                'icon' => 'recycling',
-                'title' => 'Línea Compatible & Remanufacturada ISO 14001',
-                'desc' => 'Cartuchos sostenibles de alto rendimiento con certificación europea de calidad, garantizando cero fallos y coste por página reducido.'
-            ],
-            [
-                'icon' => 'contract',
-                'title' => 'Servicio Gestionado Pago por Copia (PPU)',
-                'desc' => 'Monitorización automática de niveles de tinta. Le enviamos los consumibles antes de que se agoten e incluimos mantenimiento in situ.'
-            ],
-            [
-                'icon' => 'inventory_2',
-                'title' => 'Tambores, Fusores y Kits de Mantenimiento',
-                'desc' => 'Repuestos originales para alargar el ciclo de vida de sus equipos de impresión corporativos e industriales.'
-            ]
-        ],
-        'catalog_link' => 'https://oficina.pedregosa.es',
-        'catalog_text' => 'Ir a Tienda de Consumibles'
-    ],
-    'informatica' => [
-        'badge' => 'División Tecnología IT',
-        'badge_color' => 'bg-badge-accent-blue',
-        'title' => 'Informática, Servidores y Puestos de Trabajo',
-        'subtitle' => 'Renovación integral de parques informáticos, virtualización en centros de datos, microinformática corporativa, redes gestionadas y licenciamiento oficial Microsoft.',
-        'hero_image' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuBb4ypWCBlBsscQRESZ_4mOkbnmmPQmu0Hx6sXj4G0cy3okxN35Jp5LJpzZKDxO9bIoqj72bqH9ayXUFQGsacXE3hs6NMxUYLI7zHRQPP9IVx5mLIV_ecBuCR_G44bDeE84nEC_vqaPC7tgjagDoZZBr36VjPZUa9H3AKnL7Ez9dBrbPW1LTOUNldlXHSU_Y3Azdf5AvqtxH-CM7gUZrwzBOXjuVgZRjNoKW-aml_37Afowy3mn9X8pWw',
-        'highlight_stat' => 'Adjudicatarios en Gobiernos y Grandes Empresas',
-        'features' => [
-            [
-                'icon' => 'laptop_mac',
-                'title' => 'Puestos de Trabajo Fijos y Portátiles',
-                'desc' => 'Equipos para trabajo híbrido y movilidad empresarial: portátiles ultraligeros, estaciones de trabajo gráficas y periféricos ergonómicos.'
-            ],
-            [
-                'icon' => 'dns',
-                'title' => 'Servidores y Almacenamiento Corporativo',
-                'desc' => 'Servidores en rack y torre para despliegues de virtualización VMware/Hyper-V, almacenamiento SAN/NAS y copias de seguridad inmutables.'
-            ],
-            [
-                'icon' => 'hub',
-                'title' => 'Switches, WiFi 6E y Ciberseguridad',
-                'desc' => 'Infraestructura de red de alta disponibilidad, cortafuegos corporativos NGFW y monitorización para evitar interrupciones operativas.'
-            ],
-            [
-                'icon' => 'cloud_sync',
-                'title' => 'Licenciamiento y Cloud Microsoft 365',
-                'desc' => 'Gestión de licencias por volumen, suscripciones Microsoft 365 Business/Enterprise y soluciones de correo seguro.'
-            ]
-        ],
-        'catalog_link' => 'https://tienda.pedregosa.es',
-        'catalog_text' => 'Ir a Tienda de Informática'
-    ],
-    'mobiliario-e-instalaciones-de-oficina' => [
-        'badge' => 'Arquitectura de Espacios & Ergonomía',
-        'badge_color' => 'bg-badge-accent-emerald',
-        'title' => 'Mobiliario Corporativo e Instalaciones de Oficina',
-        'subtitle' => 'Diseño de espacios de trabajo colaborativos y saludables. Suministro y montaje de mobiliario operativo, despachos de dirección, salas de juntas y sillería técnica con proyección 3D.',
-        'hero_image' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuDDC9Yv0jdhrFPBbqvmUx8dQvSEzFFQDRmyOTt75d_axJzi8sudpSaiD27EGMQX0b97blxW_aO6t9KwNBGMAdaLSh3_3fshzOvcdUbPn1zV9XIs3ufIxWMduEo96lTvmXCMZU9r6pOVFqrnUJgMx0hhqKgA-6mSGRk8nm6vw9Fd7gY8iPX6AszjjTRDNvEK74aHEzr4WL4vkg78ZQZJw25fdUt3l9nz1V6K8aeIykYSB1dMQUBwC88DIA',
-        'highlight_stat' => 'Montaje propio y mediciones in situ sin coste',
-        'features' => [
-            [
-                'icon' => 'table_restaurant',
-                'title' => 'Mesas Operativas y Sistemas Modulares',
-                'desc' => 'Programas de mesas individuales, islas de trabajo banco (bench) y mesas regulables en altura para bienestar laboral.'
-            ],
-            [
-                'icon' => 'chair',
-                'title' => 'Sillería Ergonómica Certificada',
-                'desc' => 'Sillas de oficina con mecanismos sincro, soporte lumbar regulable y tapicerías transpirables para uso intensivo de 8 horas.'
-            ],
-            [
-                'icon' => 'meeting_room',
-                'title' => 'Salas de Dirección y Juntas Ejecutivas',
-                'desc' => 'Mobiliario de alta gama con pasacables integrados, acabados en maderas nobles y electrificación para conferencias.'
-            ],
-            [
-                'icon' => 'domain',
-                'title' => 'Mamparas, Separadores y Cabinas Acústicas',
-                'desc' => 'Zonificación de oficinas sin obra para mejorar la concentración, privacidad telefónica y confort acústico.'
-            ]
-        ],
-        'catalog_link' => 'https://oficina.pedregosa.es',
-        'catalog_text' => 'Catálogo de Mobiliario'
-    ],
-    'equipos-educat' => [
-        'badge' => 'División Tecnología Educativa',
-        'badge_color' => 'bg-badge-accent-amber',
-        'title' => 'Tecnología Educativa',
-        'subtitle' => 'Transformación digital de centros escolares, institutos, academias y universidades. Pantallas interactivas táctiles de última generación, portátiles para alumnos y carros de carga inteligentes.',
-        'hero_image' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuBfZsx4QUnwvzOG3Dg_H5h2Rl90sfUPbq5_rD0idGUaQcYPiOckWtJ7WH79fjyHJdYL5tsMB05oa3GfevE6kDBYU-P7wXlRe8X1zhzV8agve7iNcQ-KnCkbYtQ_WuEbjiRReULyaK0IxsTXgFgJeqb1gfO1oelBpwRUIPfUmcd_H-KfXtCy0Gvlkid7XhGh5QYoVzDkRW5EdhX2_ErFgZnn1JL69_z_KV_vBqLpksNHjYNF4mp-syxqQw',
-        'highlight_stat' => 'Aulas Digitales & Entornos Educativos',
-        'features' => [
-            [
-                'icon' => 'co_present',
-                'title' => 'Paneles Interactivos Táctiles',
-                'desc' => 'Pantallas interactivas multitoque antirreflejos con Android integrado, doble lápiz de precisión y conectividad inalámbrica para alumnos.'
-            ],
-            [
-                'icon' => 'school',
-                'title' => 'Dispositivos Portátiles para Estudiantes',
-                'desc' => 'Ordenadores ajustados a las necesidades de profesores y estudiantes.'
-            ],
-            [
-                'icon' => 'charging_station',
-                'title' => 'Carros de Carga Seguros e Inteligentes',
-                'desc' => 'Mobiliario móvil blindado con cerradura de seguridad y regletas con temporizador inteligente para carga simultánea de 24 a 36 equipos.'
-            ],
-            [
-                'icon' => 'cast_for_education',
-                'title' => 'Equipamiento Multimedia y Didáctico',
-                'desc' => 'Escáner y cámaras documentales, pizarras interactivas rotulables, visualizadores 4K para aulas, microscopios educativos, kit de podcast, e iluminación.'
-            ]
-        ],
-        'catalog_link' => '#contacto-b2b',
-        'catalog_text' => 'Solicitar Demo para Centro Educativo'
-    ],
-    'artes-graficas-y-regalos' => [
-        'badge' => 'Identidad de Marca & Merchandising',
-        'badge_color' => 'bg-primary-container',
-        'title' => 'Artes Gráficas, Rotulación y Regalos Publicitarios',
-        'subtitle' => 'Impulsa la visibilidad de tu marca con impresión publicitaria de calidad profesional, catálogos, packaging corporativo, rotulación de sedes y más de 10.000 artículos promocionales personalizables.',
-        'hero_image' => 'https://lh3.googleusercontent.com/aida-public/AB6AXuARqgbe3vklYrj5rUrFrDDoQtVHXI_Lf1xVR3VJecsUUiPDzXZpyHfQJF8GKjE1TqdTgXzHTSWgyf76aVQ6V45VNSqT1g015PjPNDNm9Y-5fD0262f3H1aSYz2I5JNvRUyVhUAuy4adUu0Z2RTdokRjorkm5Bt8e_UgvoqADjTJEnzoaRnA4aVbjfb2zH2EmsOGcC-SpiozBMKV8xYxlJyF4Xm3zySrzgHDIipZy3vqW2IlMnUW80p23w',
-        'highlight_stat' => 'Talleres propios de marcaje y serigrafía',
-        'features' => [
-            [
-                'icon' => 'draw',
-                'title' => 'Impresión Digital, Offset y Papelería Corporativa',
-                'desc' => 'Carpetas con solapa, tarjetas de visita con acabados especiales, folletos, trípticos y catálogos de producto con encuadernación profesional.'
-            ],
-            [
-                'icon' => 'card_giftcard',
-                'title' => 'Regalos Publicitarios y Merchandising',
-                'desc' => 'Bolígrafos de marca, botellas térmicas, memorias USB, textil corporativo bordado y bienvenida para empleados (welcome packs).'
-            ],
-            [
-                'icon' => 'calendar_month',
-                'title' => 'Agendas Ejecutivas y Calendarios',
-                'desc' => 'Producción estacional de calendarios de pared y mesa, agendas personalizadas con grabado en seco o serigrafía a todo color.'
-            ],
-            [
-                'icon' => 'storefront',
-                'title' => 'Rotulación, Roll-ups y Señalética',
-                'desc' => 'Vinilos para escaparates, lonas de gran formato, roll-ups para ferias y congresos, y placas corporativas para entradas de edificios.'
-            ]
-        ],
-        'catalog_link' => '#contacto-b2b',
-        'catalog_text' => 'Solicitar Catálogo de Regalos'
-    ]
-];
+// Configuración de contenidos por servicio (centralizada en inc/service-defaults.php)
+$data = pedregosa_get_service_defaults($slug);
+$pid = get_the_ID();
 
-// Fallback al primer servicio si el slug no coincide exactamente
-$data = isset($servicios[$slug]) ? $servicios[$slug] : $servicios['consumibles-e-impresoras'];
-
+if ($pid) {
+    $map_fields = [
+        'badge'          => '_ped_srv_badge',
+        'title'          => '_ped_srv_title',
+        'subtitle'       => '_ped_srv_subtitle',
+        'highlight_stat' => '_ped_srv_highlight',
+        'catalog_text'   => '_ped_srv_catalog_text',
+        'catalog_link'   => '_ped_srv_catalog_link',
+        'hero_image'     => '_ped_srv_hero_image',
+    ];
+    foreach ($map_fields as $dkey => $mkey) {
+        $m_val = get_post_meta($pid, $mkey, true);
+        if ($m_val !== '') {
+            $data[$dkey] = $m_val;
+        }
+    }
+    for ($fi = 1; $fi <= 4; $fi++) {
+        $ft = get_post_meta($pid, "_ped_srv_f{$fi}_title", true);
+        $fd = get_post_meta($pid, "_ped_srv_f{$fi}_desc", true);
+        if ($ft !== '') $data['features'][$fi - 1]['title'] = $ft;
+        if ($fd !== '') $data['features'][$fi - 1]['desc']  = $fd;
+    }
+}
 get_header();
 ?>
 
@@ -259,12 +87,14 @@ get_header();
             </div>
 
             <!-- Teléfono Directo -->
-            <div class="flex items-center gap-2 text-xs text-on-surface-variant pt-2">
+            <div class="flex flex-wrap items-center gap-2 text-xs text-on-surface-variant pt-2">
               <span class="material-symbols-outlined text-primary-container text-base">support_agent</span>
               <span>Asesoramiento técnico inmediato:</span>
-              <a href="tel:954368011" class="text-primary font-bold hover:underline">954 36 80 11</a>
+              <a href="<?php echo pedregosa_phone_link(); ?>" class="text-primary font-bold hover:underline"><?php echo pedregosa_phone(); ?></a>
+              <span class="text-slate-border">/</span>
+              <a href="<?php echo pedregosa_mobile_link(); ?>" class="text-emerald-700 font-bold hover:underline"><?php echo pedregosa_mobile(); ?></a>
               <span class="text-slate-border">•</span>
-              <span>L-V 08:00 - 15:00 / 16:30 - 19:30</span>
+              <span><?php echo pedregosa_schedule(); ?></span>
             </div>
           </div>
 
@@ -274,7 +104,7 @@ get_header();
               <img id="service-hero-img" class="w-full h-full object-cover img-right-bottom group-hover:scale-105 transition-transform duration-700" style="object-position: right bottom !important; object-fit: cover !important;" src="<?php echo esc_url($data['hero_image']); ?>" alt="<?php echo esc_attr($data['title']); ?>"/>
               <div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/80 via-transparent to-transparent pointer-events-none"></div>
               <div class="absolute bottom-4 left-4 right-4 bg-inverse-surface/85 backdrop-blur-md p-3.5 rounded-xl border border-white/10 text-white">
-                <div class="text-[11px] font-bold text-primary-fixed uppercase tracking-wider mb-0.5">Solución Homologada</div>
+                <div class="text-[11px] font-bold text-primary-fixed uppercase tracking-wider mb-0.5">División Especializada</div>
                 <div class="text-sm font-bold truncate"><?php echo esc_html($data['title']); ?></div>
               </div>
             </div>
@@ -315,25 +145,6 @@ get_header();
     </section>
 
     <!-- ==========================================
-         CLIENTES INSTITUCIONALES QUE CONFÍAN EN ESTA DIVISIÓN
-         ========================================== -->
-    <section class="py-12 bg-surface-container-low border-b border-slate-border">
-      <div class="max-w-[1440px] mx-auto px-4 md:px-8">
-        <div class="text-center mb-8">
-          <p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Organismos e instituciones suministradas por Pedregosa S.L.</p>
-        </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6 items-center justify-items-center opacity-85">
-          <img src="/wp-content/uploads/2026/09/LOGO-BANCO-ESPANA.jpg" alt="Banco de España" class="h-16 w-auto object-contain hover:scale-105 transition-all">
-          <img src="/wp-content/uploads/2026/09/LOGO-MINISTERIO-DE-DEFENSA.jpg" alt="Ministerio de Defensa" class="h-16 w-auto object-contain hover:scale-105 transition-all">
-          <img src="/wp-content/uploads/2026/09/LOGO-HEINEKEN.jpg" alt="Heineken España" class="h-16 w-auto object-contain hover:scale-105 transition-all">
-          <img src="/wp-content/uploads/2026/09/LOGO-EMASESA.jpg" alt="Emasesa Metropolitana" class="h-16 w-auto object-contain hover:scale-105 transition-all">
-          <img src="/wp-content/uploads/2026/09/LOGO-PUERTO-BARCELONA.jpg" alt="Puerto de Barcelona" class="h-16 w-auto object-contain hover:scale-105 transition-all">
-          <img src="/wp-content/uploads/2026/09/LOGO-GOB-VASCO.jpg" alt="Gobierno Vasco" class="h-16 w-auto object-contain hover:scale-105 transition-all">
-        </div>
-      </div>
-    </section>
-
-    <!-- ==========================================
          FORMULARIO DE CONTACTO Y SOLICITUD B2B
          ========================================== -->
     <section class="py-16 bg-white" id="contacto-b2b">
@@ -345,8 +156,8 @@ get_header();
             <p class="text-xs md:text-sm text-on-surface-variant mt-2">Indíquenos qué necesita para <?php echo esc_html($data['title']); ?> y nuestro equipo de Sevilla contactará en menos de 24 horas laborables.</p>
           </div>
 
-          <form action="/home-stitch/#contacto" method="POST" class="space-y-4">
-            <input type="hidden" name="servicio_origen" value="<?php echo esc_attr($data['title']); ?>"/>
+          <form class="pedregosa-ajax-form space-y-4">
+            <input type="hidden" name="origen_formulario" value="Servicio: <?php echo esc_attr($data['title']); ?>"/>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold text-on-surface mb-1">Empresa u Organismo *</label>
@@ -374,14 +185,35 @@ get_header();
               <textarea name="mensaje" rows="3" placeholder="Indique volumen estimado, equipos, referencias o especificaciones técnicas..." class="w-full px-4 py-2.5 rounded-xl border border-slate-border bg-white text-sm focus:outline-none focus:border-primary"></textarea>
             </div>
 
+            <div class="ped-form-feedback hidden p-3 rounded-xl text-xs font-bold text-center"></div>
+
             <div class="pt-2 text-center">
-              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-primary-container hover:bg-crimson-deep text-white font-bold text-sm rounded-xl shadow-md transition-all inline-flex items-center justify-center gap-2">
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-primary-container hover:bg-crimson-deep text-white font-bold text-sm rounded-xl shadow-md transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
                 <span class="material-symbols-outlined text-[18px]">send</span>
                 <span>Enviar Solicitud de Presupuesto</span>
               </button>
             </div>
           </form>
 
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CLIENTES INSTITUCIONALES QUE CONFÍAN EN ESTA DIVISIÓN
+         ========================================== -->
+    <section class="py-12 bg-surface-container-low border-t border-b border-slate-border">
+      <div class="max-w-[1440px] mx-auto px-4 md:px-8">
+        <div class="text-center mb-8">
+          <p class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Organismos e instituciones suministradas por Pedregosa S.L.</p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6 items-center justify-items-center opacity-85">
+          <img src="/wp-content/uploads/2026/09/LOGO-BANCO-ESPANA.jpg" alt="Banco de España" class="h-16 w-auto object-contain hover:scale-105 transition-all">
+          <img src="/wp-content/uploads/2026/09/LOGO-MINISTERIO-DE-DEFENSA.jpg" alt="Ministerio de Defensa" class="h-16 w-auto object-contain hover:scale-105 transition-all">
+          <img src="/wp-content/uploads/2026/09/LOGO-HEINEKEN.jpg" alt="Heineken España" class="h-16 w-auto object-contain hover:scale-105 transition-all">
+          <img src="/wp-content/uploads/2026/09/LOGO-EMASESA.jpg" alt="Emasesa Metropolitana" class="h-16 w-auto object-contain hover:scale-105 transition-all">
+          <img src="/wp-content/uploads/2026/09/LOGO-PUERTO-BARCELONA.jpg" alt="Puerto de Barcelona" class="h-16 w-auto object-contain hover:scale-105 transition-all">
+          <img src="/wp-content/uploads/2026/09/LOGO-GOB-VASCO.jpg" alt="Gobierno Vasco" class="h-16 w-auto object-contain hover:scale-105 transition-all">
         </div>
       </div>
     </section>

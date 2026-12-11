@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: Ventajas B2B
+ * Template Name: Ventajas Empresas
  * Template Post Type: page
  */
 get_header();
@@ -14,22 +14,31 @@ get_header();
         <nav class="flex items-center gap-2 text-xs font-semibold text-slate-500 mb-6">
           <a href="<?php echo esc_url(home_url('/')); ?>" class="hover:text-primary transition-colors">Inicio</a>
           <span class="text-slate-300">/</span>
-          <span class="text-primary font-bold">Ventajas B2B &amp; Empresas</span>
+          <span class="text-primary font-bold">Ventajas para Empresas</span>
         </nav>
 
+        <?php
+        $b2b_id = get_the_ID();
+        $b2b_val = function($k, $d) use ($b2b_id) {
+            $v = $b2b_id ? get_post_meta($b2b_id, $k, true) : '';
+            return ($v !== '') ? $v : $d;
+        };
+        $b2b_img_def = pedregosa_get_option('ped_slide1_img', get_template_directory_uri() . '/assets/img/tecnico-impresora-encuadrado.jpg');
+        $b2b_img = $b2b_val('_ped_b2b_hero_image', $b2b_img_def);
+        ?>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div class="lg:col-span-7 space-y-6">
             <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-red-50 border border-red-100 text-xs font-bold uppercase tracking-widest text-primary shadow-xs">
               <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-              <span>Cuentas Corporativas B2B &bull; PYMES y Grandes Empresas</span>
+              <span><?php echo esc_html($b2b_val('_ped_b2b_badge', 'Cuentas para Empresas • PYMES y Grandes Empresas')); ?></span>
             </div>
 
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-[1.14]">
-              Un único proveedor estratégico para <span class="text-primary-container">centralizar sus compras B2B</span>.
+              <?php echo esc_html($b2b_val('_ped_b2b_title', 'Un único proveedor estratégico para centralizar las compras de su empresa.')); ?>
             </h1>
 
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              Diseñado para departamentos de compras, gerencias y responsables de IT que buscan agilidad, precios netos competitivos y cero fricciones administrativas. Unifique informática, impresión gestionada, mobiliario y papelería bajo una sola cuenta profesional.
+              <?php echo esc_html($b2b_val('_ped_b2b_subtitle', 'Diseñado para departamentos de compras, gerencias y responsables de IT que buscan agilidad, precios netos competitivos y cero fricciones administrativas. Unifique informática, impresión gestionada, mobiliario y papelería bajo una sola cuenta profesional.')); ?>
             </p>
 
             <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-bold text-slate-700">
@@ -54,7 +63,7 @@ get_header();
             <div class="flex flex-wrap items-center gap-4 pt-2">
               <a href="#alta-b2b" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded bg-primary-container hover:bg-crimson-deep text-white font-bold text-sm shadow-sm transition-all">
                 <span class="material-symbols-outlined text-[19px]">assignment_ind</span>
-                <span>Solicitar Alta Cuenta B2B</span>
+                <span>Solicitar Alta Cuenta de Empresa</span>
               </a>
               <a href="#portales-b2b" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm transition-all">
                 <span class="material-symbols-outlined text-[19px]">storefront</span>
@@ -65,7 +74,7 @@ get_header();
 
           <div class="lg:col-span-5">
             <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-2xl bg-slate-900 aspect-[4/3] group">
-              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/fachada-gramil.jpg" alt="Sede Central Pedregosa S.L. en Polígono Store Sevilla"/>
+              <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="<?php echo esc_url($b2b_img); ?>" alt="Pedregosa S.L. en Sevilla"/>
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none"></div>
               <div class="absolute bottom-4 left-4 right-4 bg-slate-900/90 backdrop-blur-md p-4 rounded-xl border border-white/15 text-white">
                 <div class="text-[11px] font-bold text-emerald-400 uppercase tracking-wider mb-1 flex items-center gap-1.5">
@@ -73,7 +82,7 @@ get_header();
                   <span>SOLVENCIA EMPRESARIAL DESDE 1987</span>
                 </div>
                 <div class="text-sm font-bold text-white">+30.000 Referencias con Stock Mayorista Conectado</div>
-                <div class="text-xs text-slate-300 mt-1">Polígono Store, C/ Gramil nº 8, Sevilla &bull; Distribución a toda Iberia</div>
+                <div class="text-xs text-slate-300 mt-1">Sevilla (España) &bull; Distribución a toda Iberia</div>
               </div>
             </div>
           </div>
@@ -87,10 +96,10 @@ get_header();
         <div class="max-w-3xl mb-12">
           <span class="text-xs font-extrabold uppercase tracking-widest text-primary">Por qué elegir Pedregosa como partner</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950 mt-1 tracking-tight">
-            6 ventajas clave para departamentos de compras y empresas
+            <?php echo esc_html($b2b_val('_ped_b2b_sec2_title', '6 ventajas clave para departamentos de compras y empresas')); ?>
           </h2>
           <p class="text-slate-600 mt-2 text-sm leading-relaxed">
-            Elimine la dispersión de facturas y proveedores pequeños. Centralizamos todo el equipamiento de su oficina con trato directo y condiciones de gran cuenta.
+            <?php echo esc_html($b2b_val('_ped_b2b_sec2_desc', 'Elimine la dispersión de facturas y proveedores pequeños. Centralizamos todo el equipamiento de su oficina con trato directo y condiciones de gran cuenta.')); ?>
           </p>
         </div>
 
@@ -101,7 +110,7 @@ get_header();
             </div>
             <h3 class="text-base font-extrabold text-slate-900">1. Centralización Total en 1 Proveedor</h3>
             <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              Informática IT, impresión Coste por Copia, mobiliario Emobok y papelería diaria unificados en una sola relación comercial y facturación ordenada.
+              Informática IT, impresión Servicios Gestionados de Impresión, mobiliario Emobok y papelería diaria unificados en una sola relación comercial y facturación ordenada.
             </p>
           </div>
 
@@ -193,7 +202,7 @@ get_header();
             <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Gerencia, RRHH &amp; Facilities</div>
             <h3 class="text-lg font-extrabold text-slate-900">Espacios eficientes y ahorro operativo</h3>
             <ul class="space-y-2.5 text-xs text-slate-600">
-              <li class="flex items-start gap-2"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span><span>Ahorro medio del 30% en impresión con contratos <a href="<?php echo esc_url(home_url('/coste-por-copia/')); ?>" class="text-primary underline font-bold">Coste por Copia</a>.</span></li>
+              <li class="flex items-start gap-2"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span><span>Ahorro medio del 30% en impresión con contratos <a href="<?php echo esc_url(home_url('/coste-por-copia/')); ?>" class="text-primary underline font-bold">Servicios Gestionados de Impresión</a>.</span></li>
               <li class="flex items-start gap-2"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span><span>Diseño gratuito en 2D/3D y montaje propio de <a href="<?php echo esc_url(home_url('/mobiliario-de-oficina/')); ?>" class="text-primary underline font-bold">Mobiliario Emobok</a>.</span></li>
               <li class="flex items-start gap-2"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span><span>Ergonomía certificada y salud postural para puestos de trabajo.</span></li>
             </ul>
@@ -274,8 +283,8 @@ get_header();
               <label class="block font-bold text-slate-700 mb-1">Área de Interés Principal</label>
               <select id="b2b-area" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-xs focus:outline-none focus:border-primary">
                 <option value="Centralización Global B2B">Centralización Global (IT + Oficina + Impresión)</option>
-                <option value="Flotas IT y Portátiles">Renovación Parque IT / Portátiles / Servidores</option>
-                <option value="Coste por Copia (MPS)">Impresión Gestionada / Coste por Copia</option>
+                <option value="Flotas IT y Portátiles">Renovación Parque IT / Portátiles / Puestos</option>
+                <option value="Servicios Gestionados de Impresión">Impresión Gestionada / Servicios Gestionados de Impresión</option>
                 <option value="Mobiliario Emobok 2D/3D">Mobiliario de Oficina y Proyectos 2D/3D</option>
                 <option value="Papelería y Suministro Diario">Papelería y Material de Oficina Recurrente</option>
               </select>
@@ -316,7 +325,7 @@ get_header();
         const area = document.getElementById('b2b-area').value;
         const notes = document.getElementById('b2b-notes').value.trim();
 
-        const subject = encodeURIComponent(`Solicitud Alta Cuenta B2B - ${company}`);
+        const subject = encodeURIComponent(`Solicitud Alta Cuenta de Empresa - ${company}`);
         const body = encodeURIComponent(
 `SOLICITUD DE ALTA / TARIFA CORPORATIVA B2B (PEDREGOSA S.L.):
 

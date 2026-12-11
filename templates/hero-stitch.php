@@ -13,19 +13,19 @@ $address = pedregosa_address();
 // Definición dinámica de las 4 diapositivas del carrusel corporativo (editables desde Personalizar)
 $slide_defaults = [
     1 => [
-        'badge'      => 'PROVEEDOR HOMOLOGADO B2B &amp; SECTOR PÚBLICO',
+        'badge'      => 'PROVEEDOR PARA EMPRESAS Y ADMINISTRACIÓN',
         'badge_sub'  => 'Soluciones para PYMES, Grandes Cuentas y Administraciones',
         'badge_icon' => 'verified',
         'title'      => 'Soluciones integrales en <span class="text-primary-container">Impresión</span>, Oficina y <span class="text-primary-container">Tecnología</span> para su empresa.',
-        'desc'       => 'Centralice sus compras en un único proveedor de máxima solvencia técnica. Más de 35 años aprovisionando con rigor a administraciones públicas, universidades y aportando agilidad, precios directos y asesoría personalizada a PYMES y sector privado. Catálogo con más de 30.000 referencias y entregas 24/48h.',
-        'tags'       => '+35 Años de Experiencia | 30.000+ Referencias | Entrega 24/48h Península',
+        'desc'       => 'Centralice sus compras en un único proveedor de máxima solvencia técnica. Más de 39 años aprovisionando con rigor a administraciones públicas, universidades y aportando agilidad, precios directos y asesoría personalizada a PYMES y sector privado. Catálogo con más de 30.000 referencias y entregas 24/48h.',
+        'tags'       => '39 Años de Experiencia | 30.000+ Referencias | Entrega 24/48h Península',
         'btn1_text'  => 'SOLICITAR PRESUPUESTO',
         'btn1_url'   => '#contacto',
         'btn2_text'  => 'Explorar Portales Online',
         'btn2_url'   => '#servicios',
-        'microcopy'  => '¿Consultas o stock crítico? Llámenos al ' . $phone . ' | Atención comercial directa L-V',
-        'img_src'    => $theme_uri . '/assets/img/fachada-gramil.jpg',
-        'card_badge' => 'Sede Central &bull; Polígono Store (Sevilla)',
+        'microcopy'  => '¿Consultas o stock crítico? Llámenos al ' . $phone . ' / ' . pedregosa_mobile() . ' | Atención comercial directa L-V',
+        'img_src'    => $theme_uri . '/assets/img/tecnico-impresora-encuadrado.jpg',
+        'card_badge' => 'Sede Central &bull; Sevilla',
         'card_title' => $address,
         'card_sub'   => 'Conexión telemática directa con almacenes oficiales de fabricantes en España',
     ],
@@ -99,7 +99,7 @@ foreach ($slide_defaults as $n => $def) {
         'btn2_url'     => pedregosa_get_option("ped_slide{$n}_btn2_url", $def['btn2_url']),
         'microcopy'    => pedregosa_get_option("ped_slide{$n}_microcopy", $def['microcopy']),
         'img_src'      => pedregosa_get_option("ped_slide{$n}_img", $def['img_src']),
-        'fallback_img' => $theme_uri . '/assets/img/fachada-gramil.jpg',
+        'fallback_img' => $theme_uri . '/assets/img/tecnico-impresora-encuadrado.jpg',
         'card_badge'   => pedregosa_get_option("ped_slide{$n}_card_badge", $def['card_badge']),
         'card_title'   => pedregosa_get_option("ped_slide{$n}_card_title", $def['card_title']),
         'card_sub'     => pedregosa_get_option("ped_slide{$n}_card_sub", $def['card_sub']),
@@ -156,7 +156,8 @@ foreach ($slide_defaults as $n => $def) {
                   <span class="material-symbols-outlined text-[19px]">assignment</span>
                   <span><?php echo esc_html($s['btn1_text']); ?></span>
                 </a>
-                <a href="<?php echo esc_attr($s['btn2_url']); ?>" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-slate-border text-on-surface font-bold text-sm shadow-xs hover:bg-slate-50 hover:border-slate-400 transition-all">
+                <?php $is_ext_btn2 = (strpos($s['btn2_url'], 'tienda.pedregosa.es') !== false || strpos($s['btn2_url'], 'oficina.pedregosa.es') !== false); ?>
+                <a href="<?php echo esc_attr($s['btn2_url']); ?>"<?php echo $is_ext_btn2 ? ' target="_blank" rel="noopener noreferrer"' : ''; ?> class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white border border-slate-border text-on-surface font-bold text-sm shadow-xs hover:bg-slate-50 hover:border-slate-400 transition-all">
                   <span class="material-symbols-outlined text-[19px]">open_in_new</span>
                   <span><?php echo esc_html($s['btn2_text']); ?></span>
                 </a>
@@ -173,7 +174,7 @@ foreach ($slide_defaults as $n => $def) {
             <!-- Columna Derecha: Tarjeta Visual -->
             <div class="lg:col-span-5">
               <div class="relative rounded-2xl overflow-hidden border border-slate-border shadow-xl bg-slate-900 aspect-[4/3] group">
-                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="<?php echo esc_url($s['img_src']); ?>" alt="<?php echo esc_attr(strip_tags($s['title'])); ?>" onerror="this.src='<?php echo esc_url($s['fallback_img'] ?? $theme_uri . '/assets/img/fachada-gramil.jpg'); ?>'"/>
+                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="<?php echo esc_url($s['img_src']); ?>" alt="<?php echo esc_attr(strip_tags($s['title'])); ?>" onerror="this.src='<?php echo esc_url($s['fallback_img'] ?? $theme_uri . '/assets/img/tecnico-impresora-encuadrado.jpg'); ?>'"/>
                 <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent pointer-events-none"></div>
                 
                 <div class="absolute bottom-4 left-4 right-4 bg-slate-900/90 backdrop-blur-md p-4 rounded-xl border border-white/15 text-white">

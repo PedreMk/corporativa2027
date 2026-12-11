@@ -50,7 +50,7 @@ get_header();
               </tr>
               <tr>
                 <td class="p-3 font-bold text-slate-900 bg-slate-100/60">Domicilio Social y Fiscal:</td>
-                <td class="p-3 text-slate-800"><?php echo pedregosa_address(); ?></td>
+                <td class="p-3 text-slate-800">Polígono Store, Calle Gramil nº 8, 41008 Sevilla (España)</td>
               </tr>
               <tr>
                 <td class="p-3 font-bold text-slate-900 bg-slate-100/60">Teléfono de Contacto:</td>
@@ -62,7 +62,7 @@ get_header();
               </tr>
               <tr>
                 <td class="p-3 font-bold text-slate-900 bg-slate-100/60">Actividad Principal:</td>
-                <td class="p-3 text-slate-800">Suministro integral de consumibles de impresión, equipamiento informático, mobiliario corporativo, material de oficina y contratación pública homologada.</td>
+                <td class="p-3 text-slate-800">Suministro integral de consumibles de impresión, equipamiento informático, mobiliario de oficina, material de oficina y contratación pública homologada.</td>
               </tr>
             </tbody>
           </table>

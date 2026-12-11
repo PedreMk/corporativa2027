@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: Coste por Copia (MPS)
+ * Template Name: Servicios Gestionados de Impresión
  * Template Post Type: page
  */
 get_header();
@@ -17,22 +17,29 @@ get_header();
           <span class="text-slate-300">/</span>
           <span class="text-slate-600">Productos</span>
           <span class="text-slate-300">/</span>
-          <span class="text-primary font-bold">Coste por Copia (MPS)</span>
+          <span class="text-primary font-bold">Servicios Gestionados de Impresión</span>
         </nav>
 
+        <?php
+        $cpc_id = get_the_ID();
+        $cpc_val = function($k, $d) use ($cpc_id) {
+            $v = $cpc_id ? get_post_meta($cpc_id, $k, true) : '';
+            return ($v !== '') ? $v : $d;
+        };
+        ?>
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div class="lg:col-span-7 space-y-6">
             <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-red-50 border border-red-100 text-xs font-bold uppercase tracking-widest text-primary shadow-xs">
               <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-              <span>División Técnica MPS &bull; Pago por Página Impresa</span>
+              <span><?php echo esc_html($cpc_val('_ped_cpc_badge', 'División Técnica MPS • Pago por Página Impresa')); ?></span>
             </div>
 
             <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-950 tracking-tight leading-[1.14]">
-              Impresión empresarial sin sorpresas: el sistema <span class="text-primary-container">Coste por Copia</span>.
+              <?php echo esc_html($cpc_val('_ped_cpc_title', 'Impresión empresarial sin sorpresas: los Servicios Gestionados de Impresión.')); ?>
             </h1>
 
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              Reduzca hasta un 30% el gasto documental de su empresa, centro educativo u organismo público. Olvídese de comprar tóner suelto, tambores o asumir facturas imprevistas de reparación: pague únicamente por lo que imprime con mantenimiento integral in situ.
+              <?php echo esc_html($cpc_val('_ped_cpc_subtitle', 'Reduzca hasta un 30% el gasto documental de su empresa, centro educativo u organismo público. Olvídese de comprar tóner suelto, tambores o asumir facturas imprevistas de reparación: pague únicamente por lo que imprime con mantenimiento integral in situ.')); ?>
             </p>
 
             <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-bold text-slate-700">
@@ -68,7 +75,7 @@ get_header();
 
           <div class="lg:col-span-5">
             <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-2xl bg-slate-900 aspect-[4/3] group">
-              <img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/tecnico-impresora-encuadrado.jpg" alt="Servicio técnico directo de equipos multifunción en Coste por Copia"/>
+              <img class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/img/tecnico-impresora-encuadrado.jpg" alt="Servicio técnico directo de equipos multifunción en Servicios Gestionados de Impresión"/>
               <div class="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent pointer-events-none"></div>
               <div class="absolute top-4 left-4 bg-slate-900/85 backdrop-blur-md px-3.5 py-2.5 rounded-xl border border-white/15 text-white shadow-lg max-w-[280px]">
                 <div class="text-[11px] font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
@@ -84,114 +91,13 @@ get_header();
       </div>
     </section>
 
-    <!-- 2. VENTAJAS DEL SISTEMA COSTE POR COPIA -->
-    <section class="py-16 sm:py-20 bg-white border-b border-slate-200" id="ventajas-cpc">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl mb-12">
-          <span class="text-xs font-extrabold uppercase tracking-widest text-primary">Por qué cambiar al modelo gestionado</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950 mt-1 tracking-tight">
-            6 ventajas clave del sistema Coste por Copia frente a la compra tradicional
-          </h2>
-          <p class="text-slate-600 mt-2 text-sm leading-relaxed">
-            Transforme un gasto imprevisible de hardware y consumibles en una tarifa plana controlada por página real impresa.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:shadow-md transition-all">
-            <div class="w-11 h-11 rounded-xl bg-red-50 text-primary flex items-center justify-center mb-4">
-              <span class="material-symbols-outlined">savings</span>
-            </div>
-            <h3 class="text-base font-extrabold text-slate-900">1. Ahorro directo de hasta el 30%</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              Elimina el sobrecoste de comprar cartuchos individuales de baja capacidad. Acceso a tarifas corporativas de consumible de alto rendimiento.
-            </p>
-          </div>
-
-          <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:shadow-md transition-all">
-            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
-              <span class="material-symbols-outlined">autorenew</span>
-            </div>
-            <h3 class="text-base font-extrabold text-slate-900">2. Reposición automática de tóner</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              Nuestros sistemas monitorizan el nivel de cada color y envían el consumible de repuesto automáticamente antes de que el equipo se detenga.
-            </p>
-          </div>
-
-          <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:shadow-md transition-all">
-            <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center mb-4">
-              <span class="material-symbols-outlined">engineering</span>
-            </div>
-            <h3 class="text-base font-extrabold text-slate-900">3. Mantenimiento integral in situ</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              Incluye al 100% piezas de desgaste, tambores, fusores, desplazamientos y mano de obra de nuestros técnicos certificados sin facturas sorpresa.
-            </p>
-          </div>
-
-          <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:shadow-md transition-all">
-            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4">
-              <span class="material-symbols-outlined">account_balance_wallet</span>
-            </div>
-            <h3 class="text-base font-extrabold text-slate-900">4. Cero inversión inicial y 100% deducible</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              Renueve su parque de equipos A4 y A3 sin descapitalizar la empresa mediante modalidad de renting tecnológico con cuota fiscalmente deducible.
-            </p>
-          </div>
-
-          <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:shadow-md transition-all">
-            <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center mb-4">
-              <span class="material-symbols-outlined">analytics</span>
-            </div>
-            <h3 class="text-base font-extrabold text-slate-900">5. Control y lectura telemática exacta</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              Facturación clara basada exclusivamente en los contadores reales de impresión monocromo y color, con informes por sede o departamento.
-            </p>
-          </div>
-
-          <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:shadow-md transition-all">
-            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
-              <span class="material-symbols-outlined">eco</span>
-            </div>
-            <h3 class="text-base font-extrabold text-slate-900">6. Sostenibilidad ISO 14001</h3>
-            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
-              Equipos eficientes de bajo consumo energético y gestión oficial de retirada y reciclaje de cartuchos usados bajo normativa medioambiental.
-            </p>
-          </div>
-        </div>
-
-        <!-- Comparativa Rápida -->
-        <div class="mt-12 rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-sm">
-          <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200">
-            <div class="p-7 bg-slate-50/70">
-              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Modelo Tradicional (Compra libre)</div>
-              <ul class="space-y-2.5 text-xs text-slate-600">
-                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-red-500 text-base">cancel</span><span>Desembolso elevado en compra de equipos y obsolescencia rápida.</span></li>
-                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-red-500 text-base">cancel</span><span>Stock inmovilizado de cartuchos y riesgo de quedarse sin tóner.</span></li>
-                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-red-500 text-base">cancel</span><span>Facturas imprevistas por averías, fusores, tambores y desplazamientos.</span></li>
-                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-red-500 text-base">cancel</span><span>Sin visibilidad real del coste por página impresa por departamento.</span></li>
-              </ul>
-            </div>
-            <div class="p-7 bg-white">
-              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-3">Sistema Coste por Copia Pedregosa (MPS)</div>
-              <ul class="space-y-2.5 text-xs text-slate-800 font-medium">
-                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span><span>Equipos multifunción profesionales A4/A3 siempre actualizados.</span></li>
-                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span><span>Reposición automática y gratuita de tóner antes de agotarse.</span></li>
-                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span><span>100% piezas, mano de obra y desplazamientos incluidos en el contrato.</span></li>
-                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span><span>Factura única mensual transparente con ahorro medio del 30%.</span></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 3. CALCULADORA INTERACTIVA INTEGRADA EN PÁGINA -->
     <section class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200" id="calculadora-cpc">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-10">
           <span class="text-xs font-extrabold uppercase tracking-widest text-primary">Simulador Interactivo en Vivo</span>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950 mt-1 tracking-tight">
-            Calcule su ahorro anual en Coste por Copia
+            Calcule su ahorro anual en Impresión Gestionada
           </h2>
           <p class="text-slate-600 mt-2 text-sm">
             Ajuste su volumen mensual y formato habitual para obtener una estimación orientativa inmediata y solicitar su auditoría gratuita.
@@ -203,7 +109,7 @@ get_header();
             <div class="flex items-center gap-3">
               <span class="material-symbols-outlined text-amber-300 text-3xl">calculate</span>
               <div>
-                <h3 class="font-extrabold text-base leading-tight text-white">Calculadora de Ahorro en Coste por Copia</h3>
+                <h3 class="font-extrabold text-base leading-tight text-white">Calculadora de Ahorro en Servicios Gestionados de Impresión</h3>
                 <p class="text-xs text-white/80">Flotas Profesionales de Impresión Gestionada con Mantenimiento Integral</p>
               </div>
             </div>
@@ -332,6 +238,106 @@ get_header();
       </div>
     </section>
 
+    <!-- 2. VENTAJAS DEL SISTEMA COSTE POR COPIA -->
+    <section class="py-16 sm:py-20 bg-white border-b border-slate-200" id="ventajas-cpc">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-primary">Por qué cambiar al modelo gestionado</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-950 mt-1 tracking-tight">
+            6 ventajas clave de los Servicios Gestionados de Impresión frente a la compra tradicional
+          </h2>
+          <p class="text-slate-600 mt-2 text-sm leading-relaxed">
+            Transforme un gasto imprevisible de hardware y consumibles en una tarifa plana controlada por página real impresa.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:shadow-md transition-all">
+            <div class="w-11 h-11 rounded-xl bg-red-50 text-primary flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined">savings</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">1. Ahorro directo de hasta el 30%</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Elimina el sobrecoste de comprar cartuchos individuales de baja capacidad. Acceso a tarifas corporativas de consumible de alto rendimiento.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:shadow-md transition-all">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined">autorenew</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">2. Reposición automática de tóner</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Nuestros sistemas monitorizan el nivel de cada color y envían el consumible de repuesto automáticamente antes de que el equipo se detenga.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:shadow-md transition-all">
+            <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined">engineering</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">3. Mantenimiento integral in situ</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Incluye al 100% piezas de desgaste, tambores, fusores, desplazamientos y mano de obra de nuestros técnicos certificados sin facturas sorpresa.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:shadow-md transition-all">
+            <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined">account_balance_wallet</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">4. Cero inversión inicial y 100% deducible</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Renueve su parque de equipos A4 y A3 sin descapitalizar la empresa mediante modalidad de renting tecnológico con cuota fiscalmente deducible.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:shadow-md transition-all">
+            <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined">analytics</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">5. Control y lectura telemática exacta</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Facturación clara basada exclusivamente en los contadores reales de impresión monocromo y color, con informes por sede o departamento.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white hover:shadow-md transition-all">
+            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-4">
+              <span class="material-symbols-outlined">eco</span>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">6. Sostenibilidad ISO 14001</h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+              Equipos eficientes de bajo consumo energético y gestión oficial de retirada y reciclaje de cartuchos usados bajo normativa medioambiental.
+            </p>
+          </div>
+        </div>
+
+        <!-- Comparativa Rápida -->
+        <div class="mt-12 rounded-2xl border border-slate-200 overflow-hidden bg-white shadow-sm">
+          <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+            <div class="p-7 bg-slate-50/70">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Modelo Tradicional (Compra libre)</div>
+              <ul class="space-y-2.5 text-xs text-slate-600">
+                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-red-500 text-base">cancel</span><span>Desembolso elevado en compra de equipos y obsolescencia rápida.</span></li>
+                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-red-500 text-base">cancel</span><span>Stock inmovilizado de cartuchos y riesgo de quedarse sin tóner.</span></li>
+                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-red-500 text-base">cancel</span><span>Facturas imprevistas por averías, fusores, tambores y desplazamientos.</span></li>
+                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-red-500 text-base">cancel</span><span>Sin visibilidad real del coste por página impresa por departamento.</span></li>
+              </ul>
+            </div>
+            <div class="p-7 bg-white">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-3">Sistema Servicios Gestionados de Impresión Pedregosa (MPS)</div>
+              <ul class="space-y-2.5 text-xs text-slate-800 font-medium">
+                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span><span>Equipos multifunción profesionales A4/A3 siempre actualizados.</span></li>
+                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span><span>Reposición automática y gratuita de tóner antes de agotarse.</span></li>
+                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span><span>100% piezas, mano de obra y desplazamientos incluidos en el contrato.</span></li>
+                <li class="flex items-start gap-2"><span class="material-symbols-outlined text-emerald-600 text-base">check_circle</span><span>Factura única mensual transparente con ahorro medio del 30%.</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 <script>
     // Mobile menu
@@ -341,7 +347,7 @@ get_header();
       mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
     }
 
-    // Calculadora Coste por Copia
+    // Calculadora Servicios Gestionados de Impresión
     (function() {
       const volSlider = document.getElementById("calc-volume-slider");
       const volDisplay = document.getElementById("calc-volume-display");
@@ -427,7 +433,7 @@ get_header();
           const brands = document.getElementById("calc-form-brands")?.value.trim();
 
           if (!name || !company || !phone || !email) {
-            alert("Por favor, rellena los campos obligatorios (Nombre, Empresa, Teléfono y Correo) para recibir tu estudio de Coste por Copia.");
+            alert("Por favor, rellena los campos obligatorios (Nombre, Empresa, Teléfono y Correo) para recibir tu estudio de Servicios Gestionados de Impresión.");
             return;
           }
 
@@ -438,7 +444,7 @@ get_header();
 
           if (feedbackEl) feedbackEl.classList.remove("hidden");
 
-          const subject = encodeURIComponent(`Solicitud de Auditoría Coste por Copia - ${company}`);
+          const subject = encodeURIComponent(`Solicitud de Auditoría Servicios Gestionados de Impresión - ${company}`);
           const body = encodeURIComponent(
 `DATOS DE SOLICITUD DE COSTE POR COPIA (PEDREGOSA S.L.):
 

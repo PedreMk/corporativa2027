@@ -1,6 +1,6 @@
 <?php
 /**
- * Template Name: Catálogos B2B (Pedregosa Corporativa 3.0)
+ * Template Name: Catálogos para Empresas (Pedregosa Corporativa 3.0)
  * Diseñado y desarrollado por INFOPIXEL STUDIO (www.infopixel.es - info@infopixel.es)
  */
 if (!defined('ABSPATH')) exit;
@@ -43,7 +43,7 @@ $catalogos = [
         'tipo'        => 'Descargar Catálogo PDF'
     ],
     [
-        'titulo'      => 'Emobok Magazine - Mobiliario Corporativo e Innovación',
+        'titulo'      => 'Emobok Magazine - Mobiliario de Oficina e Innovación',
         'subtitulo'   => 'Espacios de Trabajo',
         'badge'       => 'Mobiliario de Vanguardia',
         'badge_color' => 'bg-indigo-700 text-white',
@@ -91,17 +91,24 @@ get_header();
           <span class="text-primary font-bold">Catálogos Oficiales</span>
         </nav>
 
+        <?php
+        $cat_id = get_the_ID();
+        $cat_val = function($k, $d) use ($cat_id) {
+            $v = $cat_id ? get_post_meta($cat_id, $k, true) : '';
+            return ($v !== '') ? $v : $d;
+        };
+        ?>
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-primary-container mb-4 shadow-2xs">
           <span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
-          <span>Catálogos Oficiales Disponibles para Descarga</span>
+          <span><?php echo esc_html($cat_val('_ped_cat_badge', 'Catálogos Oficiales Disponibles para Descarga')); ?></span>
         </div>
 
         <h1 class="text-3xl md:text-5xl font-extrabold text-on-surface tracking-tight leading-tight">
-          Catálogos de Producto en PDF
+          <?php echo esc_html($cat_val('_ped_cat_title', 'Catálogos de Producto en PDF')); ?>
         </h1>
 
         <p class="text-base md:text-lg text-on-surface-variant leading-relaxed mt-4 font-normal">
-          Acceda a la biblioteca completa de catálogos técnicos y comerciales de Pedregosa S.L. Puede consultar y descargar directamente en formato PDF o visualizador online cada una de nuestras divisiones.
+          <?php echo esc_html($cat_val('_ped_cat_subtitle', 'Acceda a la biblioteca completa de catálogos técnicos y comerciales de Pedregosa S.L. Puede consultar y descargar directamente en formato PDF o visualizador online cada una de nuestras divisiones.')); ?>
         </p>
 
         <div class="flex items-center justify-center gap-3 text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl mt-6 w-fit mx-auto">
@@ -176,13 +183,13 @@ get_header();
       <div class="max-w-3xl mx-auto px-4 md:px-8">
         <div class="bg-white rounded-2xl p-8 md:p-10 border border-slate-border shadow-md">
           <div class="text-center max-w-xl mx-auto mb-8">
-            <span class="text-xs font-bold uppercase tracking-widest text-primary">Atención Comercial B2B</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-primary">Atención Comercial Empresas</span>
             <h2 class="text-2xl font-extrabold text-on-surface mt-2">¿Prefiere recibir el catálogo impreso en su empresa?</h2>
             <p class="text-xs md:text-sm text-on-surface-variant mt-2">Enviamos ejemplares físicos a departamentos de compras, administraciones y empresas de toda Andalucía y España sin coste.</p>
           </div>
 
-          <form action="/home-stitch/#contacto" method="POST" class="space-y-4">
-            <input type="hidden" name="origen" value="Solicitud de Catálogo Físico"/>
+          <form class="pedregosa-ajax-form space-y-4">
+            <input type="hidden" name="origen_formulario" value="Catálogos para Empresas (Solicitud Catálogo Impreso)"/>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold text-on-surface mb-1">Empresa u Organismo *</label>
@@ -207,11 +214,13 @@ get_header();
 
             <div>
               <label class="block text-xs font-bold text-on-surface mb-1">Dirección de Envío Postal y Observaciones</label>
-              <textarea name="direccion_postal" rows="2" placeholder="Calle, número, código postal, localidad y catálogos solicitados..." class="w-full px-4 py-2.5 rounded-xl border border-slate-border text-sm focus:outline-none focus:border-primary"></textarea>
+              <textarea name="mensaje" rows="2" placeholder="Calle, número, código postal, localidad y catálogos solicitados..." class="w-full px-4 py-2.5 rounded-xl border border-slate-border text-sm focus:outline-none focus:border-primary"></textarea>
             </div>
 
+            <div class="ped-form-feedback hidden p-3 rounded-xl text-xs font-bold text-center"></div>
+
             <div class="pt-2 text-center">
-              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-primary-container hover:bg-crimson-deep text-white font-bold text-sm rounded-xl shadow-md transition-all inline-flex items-center justify-center gap-2">
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 bg-primary-container hover:bg-crimson-deep text-white font-bold text-sm rounded-xl shadow-md transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
                 <span class="material-symbols-outlined text-[18px]">mail</span>
                 <span>Solicitar Catálogo Impreso</span>
               </button>

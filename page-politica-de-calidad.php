@@ -50,10 +50,6 @@ get_header();
               <img src="<?php echo get_template_directory_uri(); ?>/assets/img/adok-iso14001-120.jpg" alt="Certificado ISO 14001 Adok" class="h-16 w-auto object-contain"/>
               <span class="text-[9px] font-bold text-slate-500 mt-1 uppercase">ISO 14001:2015</span>
             </div>
-            <div class="p-2 bg-white rounded-xl border border-slate-200 shadow-xs flex flex-col items-center">
-              <img src="<?php echo get_template_directory_uri(); ?>/assets/img/hp_amplify.jpg" alt="HP Amplify Sostenibilidad" class="h-16 w-auto object-contain"/>
-              <span class="text-[9px] font-bold text-slate-500 mt-1 uppercase">HP Amplify</span>
-            </div>
           </div>
         </div>
       </div>
