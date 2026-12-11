@@ -58,19 +58,46 @@ get_template_part('templates/hero', $demo);
   <!-- ==========================================
        ALIANZAS ESTRATÉGICAS (LOGOS REALES DE FABRICANTES)
        ========================================== -->
-  <section class="py-6 md:py-8 bg-white border-b border-slate-border">
+  <style>
+    @keyframes ped-logos-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ped-logos-track {
+      display: flex;
+      align-items: center;
+      width: max-content;
+      animation: ped-logos-scroll 28s linear infinite;
+    }
+    .ped-logos-wrap:hover .ped-logos-track {
+      animation-play-state: paused;
+    }
+  </style>
+  <section class="py-8 md:py-10 bg-white border-b border-slate-border overflow-hidden">
     <div class="max-w-[1440px] mx-auto px-4 md:px-8">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-600 text-center md:text-left flex-shrink-0">Alianzas Estratégicas con Fabricantes:</span>
-        <div class="grid grid-cols-4 sm:grid-cols-8 gap-4 items-center justify-items-center w-full max-w-4xl">
-          <img src="<?php echo esc_url(home_url('/wp-content/uploads/2022/10/Logo-Acer-500x313-copia-260x185.png')); ?>" alt="Acer" class="h-10 w-auto object-contain opacity-85 hover:opacity-100 transition"/>
-          <img src="<?php echo esc_url(home_url('/wp-content/uploads/2022/10/Logo-asus.png')); ?>" alt="ASUS" class="h-10 w-auto object-contain opacity-85 hover:opacity-100 transition"/>
-          <img src="<?php echo esc_url(home_url('/wp-content/uploads/2024/03/Brother_logo.svg_-260x185.png')); ?>" alt="Brother" class="h-10 w-auto object-contain opacity-85 hover:opacity-100 transition"/>
-          <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/img/dell-logo.svg'); ?>" alt="Dell" class="h-9 w-auto object-contain opacity-85 hover:opacity-100 transition"/>
-          <img src="<?php echo esc_url(home_url('/wp-content/uploads/2022/10/epson-260x185.png')); ?>" alt="Epson" class="h-10 w-auto object-contain opacity-85 hover:opacity-100 transition"/>
-          <img src="<?php echo esc_url(home_url('/wp-content/uploads/2022/10/hp-260x185.png')); ?>" alt="HP" class="h-10 w-auto object-contain opacity-85 hover:opacity-100 transition"/>
-          <img src="<?php echo esc_url(home_url('/wp-content/uploads/2022/10/optoma-logo-260x185.png')); ?>" alt="Optoma" class="h-10 w-auto object-contain opacity-85 hover:opacity-100 transition"/>
-          <img src="<?php echo esc_url(home_url('/wp-content/uploads/2022/10/pantun-logo-260x185.png')); ?>" alt="Pantum" class="h-10 w-auto object-contain opacity-85 hover:opacity-100 transition"/>
+      <div class="text-center mb-6">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-slate-500">Alianzas Estratégicas con Fabricantes</span>
+      </div>
+      <div class="ped-logos-wrap relative overflow-hidden">
+        <div class="ped-logos-track gap-12 md:gap-16">
+          <?php
+          $brand_logos = [
+              ['src' => home_url('/wp-content/uploads/2022/10/Logo-Acer-500x313-copia-260x185.png'), 'alt' => 'Acer', 'cls' => 'h-12 md:h-14'],
+              ['src' => home_url('/wp-content/uploads/2022/10/Logo-asus.png'), 'alt' => 'ASUS', 'cls' => 'h-11 md:h-12'],
+              ['src' => home_url('/wp-content/uploads/2024/03/Brother_logo.svg_-300x73.png'), 'alt' => 'Brother', 'cls' => 'h-10 md:h-12'],
+              ['src' => get_template_directory_uri() . '/assets/img/dell-logo.svg', 'alt' => 'Dell', 'cls' => 'h-10 md:h-12'],
+              ['src' => home_url('/wp-content/uploads/2022/10/epson-260x185.png'), 'alt' => 'Epson', 'cls' => 'h-12 md:h-14'],
+              ['src' => home_url('/wp-content/uploads/2022/10/hp-260x185.png'), 'alt' => 'HP', 'cls' => 'h-14 md:h-16'],
+              ['src' => home_url('/wp-content/uploads/2022/10/optoma-logo-260x185.png'), 'alt' => 'Optoma', 'cls' => 'h-12 md:h-14'],
+              ['src' => home_url('/wp-content/uploads/2022/10/pantun-logo-260x185.png'), 'alt' => 'Pantum', 'cls' => 'h-12 md:h-14'],
+          ];
+          for ($rep = 0; $rep < 2; $rep++) :
+            foreach ($brand_logos as $logo) : ?>
+              <div class="flex-shrink-0 px-2 flex items-center justify-center" <?php echo $rep === 1 ? 'aria-hidden="true"' : ''; ?>>
+                <img src="<?php echo esc_url($logo['src']); ?>" alt="<?php echo $rep === 0 ? esc_attr($logo['alt']) : ''; ?>" class="<?php echo esc_attr($logo['cls']); ?> w-auto max-w-[160px] object-contain opacity-90 hover:opacity-100 transition"/>
+              </div>
+          <?php endforeach;
+          endfor; ?>
         </div>
       </div>
     </div>
