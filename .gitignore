@@ -1,18 +1,14 @@
-﻿# OS files
-Thumbs.db
-ehthumbs.db
-Desktop.ini
-.DS_Store
-
-# Editor files
-.vscode/
-.idea/
-*.sublime-project
-*.sublime-workspace
-
-# Log files
-*.log
-
-# Temp files
-*.tmp
+﻿*.zip
+*.tar
+*.tar.gz
+*.wpress
+*.daf
+*.sql
 *.bak
+*acceso*
+~$*
+node_modules/
+.env
+*.log
+.DS_Store
+Thumbs.db

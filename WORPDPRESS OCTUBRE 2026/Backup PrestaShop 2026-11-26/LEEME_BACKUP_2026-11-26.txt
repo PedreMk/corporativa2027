@@ -1,0 +1,5 @@
+COPIA DE SEGURIDAD COMPLETA PRESTASHOP PEDREGOSA
+Fecha: 2026-11-26
+Contenido:
+- backup_prestashop_web_2026-11-26.zip (archivos web completos + carpeta DATABASE_BACKUP con el .sql)
+- backup_db_prestashop5285_2026-11-26.sql (volcado completo de la base de datos)
