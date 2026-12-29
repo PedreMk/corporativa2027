@@ -1,0 +1,17 @@
+﻿*.zip
+*.tar
+*.tar.gz
+*.wpress
+*.daf
+*.sql
+*.bak
+*acceso*
+~$*
+node_modules/
+.env
+*.log
+.DS_Store
+Thumbs.db
+
+*.xls
+*.xlsx
